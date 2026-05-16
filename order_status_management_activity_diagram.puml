@@ -1,0 +1,51 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Order Status Management (Admin) - Order Lifecycle
+
+start
+
+:Admin navigates to orders panel;
+
+:Check admin authentication;
+if () then (admin)
+  :Load all orders;
+
+  if () then (orders exist)
+    :Display orders with current status;
+
+    :Select order to update;
+
+    :Check current order status;
+
+    if () then (terminal)
+      :Show order locked;
+    else (active)
+      :Display valid next statuses;
+
+      :Choose new status;
+
+      if () then (valid transition)
+        :Update order status;
+        :Save order changes;
+        :Show update success;
+      else (invalid)
+        :Show transition error;
+      endif
+    endif
+
+    :Refresh orders list;
+
+  else (empty)
+    :Show no orders message;
+  endif
+
+else (not admin)
+  :Show access denied;
+endif
+
+stop
+
+@enduml

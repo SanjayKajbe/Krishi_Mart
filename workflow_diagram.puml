@@ -1,0 +1,208 @@
+@startuml KrishiMart_Workflow
+
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 12
+
+skinparam activity {
+    BackgroundColor<<Customer>> #E3F2FD
+    BackgroundColor<<Farmer>> #E8F5E9
+    BackgroundColor<<Admin>> #FFF3E0
+    BackgroundColor<<System>> #F3E5F5
+    BorderColor #333
+    ArrowColor #666
+}
+
+skinparam note {
+    BackgroundColor #FFFDE7
+    BorderColor #FBC02D
+}
+
+title Krishi Mart — Complete System Workflow (B2B2C Model)
+
+|#E3F2FD|Customer|
+|#E8F5E9|Farmer|
+|#FFF3E0|Admin / Shopkeeper|
+|#F3E5F5|System|
+
+== PHASE 1: AUTHENTICATION ==
+|Customer|
+start
+:Register via CustomUser Form;
+:Enter Email + Username + Password;
+|System|
+:Generate & Send OTP to Email;
+|Customer|
+:Enter OTP for Verification;
+|System|
+:Verify OTP;
+:Activate Account;
+:Login Successful;
+
+== PHASE 2: CUSTOMER SHOPPING FLOW ==
+|Customer|
+:Browse ShopProduct Catalog;
+:Add Products to Cart;
+:Proceed to Checkout;
+:Fill Delivery Details
+(Name, Address, Phone);
+:Select Payment Method
+(Cash on Delivery Only);
+:Place ShopOrder;
+|System|
+:Create ShopOrder
+(Status: PLACED);
+:Send Order Confirmation;
+|Customer|
+:View Order Status:
+**PLACED → PACKED → SHIPPED → DELIVERED**;
+
+== PHASE 3: ADMIN ORDER MANAGEMENT ==
+|Admin / Shopkeeper|
+:View Incoming ShopOrders;
+:Process Order
+(Pack & Ship);
+|System|
+:Update Order Status
+Through Workflow;
+:Notify Customer;
+
+== PHASE 4: FARMER REGISTRATION (B2B) ==
+|Customer|
+:Click "Become a Farmer";
+:Fill FarmerRequest Form;
+:Submit Request;
+|System|
+:Create FarmerRequest
+(Status: PENDING);
+:Notify Admin;
+|Admin / Shopkeeper|
+:Review Farmer Request;
+:Visit Farm / Call Farmer
+(Verification);
+if (Approve?) then (YES)
+    :Approve FarmerRequest;
+    |System|
+    :Update User Role
+    Customer → Farmer;
+    :Grant Farmer Dashboard Access;
+    |Farmer|
+    :Access Farmer Dashboard;
+else (NO)
+    |Admin / Shopkeeper|
+    :Reject Request;
+    |Customer|
+    :Receive Rejection Notification;
+    stop
+endif
+
+== PHASE 5: FARMER SUPPLY CHAIN (B2B) ==
+|Farmer|
+:Add Product Proposal
+(Name, Price/Unit, Qty);
+:Submit to Admin;
+|System|
+:Create Inventory Record
+(Status: PENDING);
+|Admin / Shopkeeper|
+:Review Product Proposal;
+:Check Price & Availability;
+if (Satisfied?) then (YES)
+    :Enter "Quantity Wanted";
+    :Enter "Pickup Date/Time"
+    (e.g., 25/04/2027 1:00 PM);
+    :Click APPROVE;
+    |System|
+    :Update Inventory Status
+    → APPROVED;
+    :Notify Farmer;
+    |Farmer|
+    :View Approved Order
+    with Pickup Details;
+    :Prepare Products;
+    :Wait for Pickup;
+    |Admin / Shopkeeper|
+    :Pickup Products
+    with Cash Payment;
+    |Farmer|
+    :View Revenue & Sales
+    History on Dashboard;
+    :Track 10-Day Sales
+    Graph/Chart;
+else (NO)
+    |Admin / Shopkeeper|
+    :Click REJECT;
+    |System|
+    :Update Inventory Status
+    → REJECTED;
+    |Farmer|
+    :View Rejected Status;
+endif
+
+== PHASE 6: INVENTORY TO PLATFORM ==
+|Admin / Shopkeeper|
+:Go to Inventory;
+:View Approved Products;
+:Click "Add to Platform";
+:Fill ShopProduct Form:
+* Product Name
+* Category (Fruits/Vegetables/...)
+* Price
+* Discount Price
+* Unit (Kg/Gram/Liter/Piece)
+* Product Image
+* Description
+* Producer Name
+* Origin
+* Farming Method
+  (Organic/Natural/Regular);
+:Submit to Platform;
+|System|
+:Create ShopProduct
+(Status: PUBLISHED);
+:Available for Customer
+Browsing;
+
+== PHASE 7: PLATFORM PRODUCT MANAGEMENT ==
+|Admin / Shopkeeper|
+:Go to Manage Products;
+:View All Platform Products;
+:Edit Product
+(Update Price/Discount);
+:Delete Product
+(if needed);
+
+== PHASE 8: ADMIN COMPLAINT HANDLING ==
+|Customer|
+:Submit Complaint via
+UserContact Form;
+|System|
+:Create Complaint Ticket;
+|Admin / Shopkeeper|
+:View Complaints Dashboard;
+:Read Complaint Details;
+:Reply / Resolve Issue;
+|System|
+:Mark Complaint as Replied;
+|Customer|
+:View Admin Response;
+
+== PHASE 9: KISAN COMMUNITY (OPTIONAL) ==
+|Farmer|
+:Fill FarmerProfile Info
+(Farm Name, Bio, Address,
+Crops, Methods, Photos);
+:Make Profile Public;
+|System|
+:Display Farmer in
+Kisan Community Page;
+|Customer|
+:Visit Kisan Community;
+:View Farmer Profiles;
+:Read Farming Stories;
+
+stop
+
+@enduml
+

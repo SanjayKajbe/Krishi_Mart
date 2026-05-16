@@ -1,0 +1,87 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Profile Update & Farmer Profile - User Management
+
+start
+
+:User navigates to Profile page;
+
+:Check authentication;
+if () then (authenticated)
+  :Load user profile data;
+  :Load user orders;
+
+  :Display profile dashboard;
+
+  if () then (update profile)
+    :Show profile edit form;
+
+    :User updates personal info;
+    :Optionally upload profile picture;
+
+    :Submit profile form;
+
+    if () then (valid)
+      :Save profile changes;
+      :Show update success;
+    else (invalid)
+      :Show validation errors;
+    endif
+
+  else (view orders)
+    :Display order history;
+    :Show order details;
+
+    if () then (select order)
+      :Load order items;
+      :Display order status;
+    else (no selection)
+      :Keep orders list;
+    endif
+  endif
+
+  if () then (farmer user)
+    :Check farmer profile;
+
+    if () then (profile exists)
+      :Load farmer profile data;
+      :Display farm details;
+
+      if () then (update farm)
+        :Edit farmer profile form;
+
+        :Update farm info;
+        :Update farming methods;
+        :Optionally upload images;
+
+        :Submit farmer form;
+
+        if () then (valid)
+          :Save farmer profile;
+          :Set is_public = True;
+          :Show update success;
+        else (invalid)
+          :Show validation errors;
+        endif
+
+      else (no update)
+        :Keep current profile;
+      endif
+
+    else (no profile)
+      :Show create farmer profile prompt;
+    endif
+  else (customer)
+    :Show customer dashboard;
+  endif
+
+else (guest)
+  :Request user login;
+endif
+
+stop
+
+@enduml

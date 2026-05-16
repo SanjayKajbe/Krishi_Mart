@@ -1,0 +1,92 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam linetype ortho
+
+actor "User\n(Customer / Farmer)" as User
+
+rectangle "Krishi Mart System" {
+
+    package "1. Authentication & Profile" {
+        usecase "Register Account" as UC_Register
+        usecase "Verify OTP" as UC_VerifyOTP
+        usecase "Login" as UC_Login
+        usecase "Update Profile" as UC_UpdateProfile
+        usecase "View My Orders & Status" as UC_MyOrders
+    }
+
+    package "2. Customer Shopping" {
+        usecase "Browse Products" as UC_Browse
+        usecase "Search Products" as UC_Search
+        usecase "Add to Cart" as UC_AddCart
+        usecase "Update Cart Quantity" as UC_UpdateCart
+        usecase "Remove from Cart" as UC_RemoveCart
+        usecase "Clear Cart" as UC_ClearCart
+        usecase "Checkout" as UC_Checkout
+        usecase "Place Order (COD)" as UC_PlaceOrder
+        usecase "Cancel / Reorder" as UC_CancelReorder
+        usecase "Download Invoice" as UC_Invoice
+    }
+
+    usecase "Become a Farmer" as UC_BecomeFarmer
+
+    package "3. Farmer Activities" {
+        usecase "Access Farmer Dashboard" as UC_FarmerDash
+        usecase "Add Product for Approval" as UC_AddProduct
+        usecase "View My Products" as UC_ViewProducts
+        usecase "Edit Product" as UC_EditProduct
+        usecase "Delete Product" as UC_DeleteProduct
+        usecase "View Approved Products" as UC_ApprovedProducts
+        usecase "View Revenue & Analytics" as UC_Revenue
+        usecase "View Sales History (10 Days)" as UC_SalesHistory
+        usecase "Download Sales Report (CSV)" as UC_DownloadSales
+        usecase "Delete Old Sales" as UC_DeleteOldSales
+        usecase "Fill / Update Farmer Profile" as UC_FarmerProfile
+    }
+
+    ' Include relationships for core customer flows
+    UC_Register ..> UC_VerifyOTP : <<include>>
+    UC_Checkout ..> UC_PlaceOrder : <<include>>
+
+    ' Transition from Customer to Farmer using dotted include arrow
+    UC_BecomeFarmer ..> UC_FarmerDash : <<include>>
+}
+
+' --- Customer side actor connections ---
+User --> UC_Register
+User --> UC_Login
+User --> UC_UpdateProfile
+User --> UC_MyOrders
+User --> UC_Browse
+User --> UC_Search
+User --> UC_AddCart
+User --> UC_UpdateCart
+User --> UC_RemoveCart
+User --> UC_ClearCart
+User --> UC_Checkout
+User --> UC_CancelReorder
+User --> UC_Invoice
+User --> UC_BecomeFarmer
+
+' --- Farmer side actor connections ---
+User --> UC_FarmerDash
+User --> UC_AddProduct
+User --> UC_ViewProducts
+User --> UC_EditProduct
+User --> UC_DeleteProduct
+User --> UC_ApprovedProducts
+User --> UC_Revenue
+User --> UC_SalesHistory
+User --> UC_DownloadSales
+User --> UC_DeleteOldSales
+User --> UC_FarmerProfile
+
+note right of UC_BecomeFarmer
+  After Admin approval, Customer becomes Farmer
+  and gains access to the Farmer Dashboard.
+  Farmer retains all Customer privileges.
+end note
+
+@enduml
+

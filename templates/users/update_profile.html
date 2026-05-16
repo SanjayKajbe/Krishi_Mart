@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Profile</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <h3>Welcome {{ request.user.username }}</h3>
+        <a href="{% url 'profile_dashboard' %}?tab=profile" class="menu-btn">My Profile</a>
+        <a href="{% url 'profile_dashboard' %}?tab=orders" class="menu-btn">My Orders</a>
+        <a href="{% url 'user_home' %}" class="menu-btn back-btn">Back</a>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="content">
+        <h2>Update Profile</h2>
+
+        <div class="profile-box">
+            <form method="POST" enctype="multipart/form-data" class="profile-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    {{ form.first_name }}
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    {{ form.last_name }}
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    {{ form.email }}
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    {{ form.phone }}
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    {{ form.address }}
+                </div>
+
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    {{ form.profile_picture }}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">Save Changes</button>
+                    <a href="{% url 'profile_dashboard' %}?tab=profile" class="cancel-btn-link">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+

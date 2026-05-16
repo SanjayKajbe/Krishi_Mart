@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if reset_mode %}Set New Password{% else %}Login{% endif %} - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="login-page">
+    <!-- Left Side - Branding -->
+    <div class="login-brand">
+        <a href="{% url 'home' %}" class="back-home">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+        <div class="brand-content">
+            <div class="brand-logo">
+                <i class="fas fa-leaf"></i>
+                <span>Krishi Mart</span>
+            </div>
+
+            {% if reset_mode %}
+                <h1>Create New<br><span class="highlight">Password</span></h1>
+                <p class="brand-tagline">Your identity is verified. Set a strong new password to secure your account.</p>
+                <div class="brand-features">
+                    <div class="brand-feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>OTP Verified</span>
+                    </div>
+                    <div class="brand-feature-item">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure Reset</span>
+                    </div>
+                    <div class="brand-feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Instant Access</span>
+                    </div>
+                </div>
+            {% else %}
+                <h1>Welcome<br><span class="highlight">Back!</span></h1>
+                <p class="brand-tagline">Login to access fresh farm products, track your orders, and connect with local farmers across India.</p>
+                <div class="brand-features">
+                    <div class="brand-feature-item">
+                        <i class="fas fa-carrot"></i>
+                        <span>100% Fresh Produce</span>
+                    </div>
+                    <div class="brand-feature-item">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Secure Shopping</span>
+                    </div>
+                    <div class="brand-feature-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Direct From Farmers</span>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Right Side - Form -->
+    <div class="login-form-section">
+        <div class="form-card">
+            <div class="form-header">
+                {% if reset_mode %}
+                    <h2>Set New Password</h2>
+                    <p>Enter and confirm your new password below</p>
+                {% else %}
+                    <h2>Sign In</h2>
+                    <p>Enter your credentials to continue</p>
+                {% endif %}
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <i class="fas fa-exclamation-circle"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if error %}
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                </div>
+            {% endif %}
+
+            {% if reset_mode %}
+                <!-- RESET PASSWORD FORM -->
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="password1">
+                            <i class="fas fa-lock"></i> New Password
+                        </label>
+                        <div class="password-wrap">
+                            <input type="password" name="password1" id="password1" placeholder="Enter new password" required>
+                            <button type="button" class="toggle-pwd" onclick="togglePassword('password1', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password2">
+                            <i class="fas fa-lock"></i> Confirm Password
+                        </label>
+                        <div class="password-wrap">
+                            <input type="password" name="password2" id="password2" placeholder="Re-enter new password" required>
+                            <button type="button" class="toggle-pwd" onclick="togglePassword('password2', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-save"></i> Update Password
+                    </button>
+
+                    <div class="form-extras">
+                        <a href="{% url 'login' %}">
+                            <i class="fas fa-arrow-left"></i> Back to Login
+                        </a>
+                    </div>
+                </form>
+
+            {% else %}
+                <!-- NORMAL LOGIN FORM -->
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+
+                    <div class="form-group">
+                        <label for="id_username">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="field-error">{{ form.username.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="password-wrap">
+                            {{ form.password }}
+                            <button type="button" class="toggle-pwd" onclick="togglePassword('id_password', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        {% if form.password.errors %}
+                            <div class="field-error">{{ form.password.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+
+                    <div class="form-extras">
+                        <a href="{% url 'forgot_password' %}">
+                            <i class="fas fa-key"></i> Forgot Password?
+                        </a>
+                        <a href="{% url 'register' %}">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </a>
+                    </div>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
+
+</body>
+</html>
+

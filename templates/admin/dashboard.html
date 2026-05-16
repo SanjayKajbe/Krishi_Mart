@@ -1,0 +1,716 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Krishi Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}?v=2">
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header class="admin-header">
+    <div class="header-left">
+        <img src="{% static 'images/logo.png' %}" alt="Krishi Mart" class="logo-img">
+        <h1>Krishi Mart Admin</h1>
+    </div>
+    <div class="header-right">
+        <span class="live-indicator"><span class="pulse"></span> Live</span>
+        <div class="admin-info">
+            <i class="fas fa-user-shield"></i>
+            <span>{{ request.user.username }}</span>
+        </div>
+        <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i></a>
+    </div>
+</header>
+
+<div class="dashboard-wrapper">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <!-- Overview is default active tab -->
+            <button class="nav-item active" data-tab="overview" onclick="switchTab('overview')">
+                <i class="fas fa-chart-line"></i>
+                <span>Overview</span>
+                {% if pending_count > 0 or pending_complaints > 0 %}
+                <span class="nav-badge">{{ pending_count|add:pending_complaints }}</span>
+                {% endif %}
+            </button>
+
+            <button class="nav-item" data-tab="orders" onclick="switchTab('orders')">
+                <i class="fas fa-shopping-basket"></i>
+                <span>Customer Orders</span>
+                {% if order_counts.new > 0 %}
+                <span class="nav-badge">{{ order_counts.new }}</span>
+                {% endif %}
+            </button>
+
+            <button class="nav-item" data-tab="farmer-requests" onclick="switchTab('farmer-requests')">
+                <i class="fas fa-user-plus"></i>
+                <span>Farmer Requests</span>
+                {% if farmer_requests.count > 0 %}
+                <span class="nav-badge">{{ farmer_requests.count }}</span>
+                {% endif %}
+            </button>
+
+            <button class="nav-item" data-tab="farmers" onclick="switchTab('farmers')">
+                <i class="fas fa-users"></i>
+                <span>All Farmers</span>
+            </button>
+
+            <button class="nav-item" data-tab="product-approvals" onclick="switchTab('product-approvals')">
+                <i class="fas fa-seedling"></i>
+                <span>Product Approvals</span>
+                {% if pending_count > 0 %}
+                <span class="nav-badge">{{ pending_count }}</span>
+                {% endif %}
+            </button>
+
+            <button class="nav-item" data-tab="platform-products" onclick="switchTab('platform-products')">
+                <i class="fas fa-store"></i>
+                <span>Platform Products</span>
+            </button>
+
+            <button class="nav-item" data-tab="inventory" onclick="switchTab('inventory')">
+                <i class="fas fa-warehouse"></i>
+                <span>Inventory</span>
+                {% if low_stock_items|length > 0 %}
+                <span class="nav-badge alert">{{ low_stock_items|length }}</span>
+                {% endif %}
+            </button>
+
+            <button class="nav-item" data-tab="feedback" onclick="switchTab('feedback')">
+                <i class="fas fa-comments"></i>
+                <span>Feedback</span>
+                {% if pending_complaints > 0 %}
+                <span class="nav-badge">{{ pending_complaints }}</span>
+                {% endif %}
+            </button>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+
+        <!-- ========== OVERVIEW TAB (DEFAULT) ========== -->
+        <section id="tab-overview" class="tab-content active">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Dashboard Overview</h2>
+
+            <!-- Summary Cards Row -->
+            <div class="summary-grid">
+                <div class="summary-card revenue">
+                    <div class="card-icon"><i class="fas fa-rupee-sign"></i></div>
+                    <div class="card-info">
+                        <h3>Total Revenue</h3>
+                        <p class="big-number">Rs.{{ total_revenue }}</p>
+                    </div>
+                </div>
+                <div class="summary-card orders">
+                    <div class="card-icon"><i class="fas fa-shopping-bag"></i></div>
+                    <div class="card-info">
+                        <h3>Orders Today</h3>
+                        <p class="big-number">{{ total_orders_today }}</p>
+                    </div>
+                </div>
+                <div class="summary-card pending">
+                    <div class="card-icon"><i class="fas fa-clock"></i></div>
+                    <div class="card-info">
+                        <h3>Pending Approvals</h3>
+                        <p class="big-number">{{ pending_count }}</p>
+                    </div>
+                </div>
+                <div class="summary-card farmers">
+                    <div class="card-icon"><i class="fas fa-tractor"></i></div>
+                    <div class="card-info">
+                        <h3>Total Farmers</h3>
+                        <p class="big-number">{{ all_farmers.count }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Grid -->
+            <div class="activity-grid">
+                <!-- New Orders -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-shopping-basket"></i> New Orders</h3>
+                        <span class="count-badge">{{ order_counts.new }} new</span>
+                    </div>
+                    <div class="card-body">
+                        {% for order in orders|slice:":5" %}
+                        <div class="activity-item">
+                            <span class="item-id">#{{ order.id }}</span>
+                            <span class="item-name">{{ order.name }}</span>
+                            <span class="item-amount">Rs.{{ order.total_amount }}</span>
+                            <span class="status-badge {{ order.status|lower }}">{{ order.status }}</span>
+                        </div>
+                        {% empty %}
+                        <p class="empty-text">No orders yet</p>
+                        {% endfor %}
+                    </div>
+                    <button class="view-all-btn" onclick="switchTab('orders')">View All Orders</button>
+                </div>
+
+                <!-- Pending Products -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-seedling"></i> Pending Products</h3>
+                        <span class="count-badge">{{ pending_count }} pending</span>
+                    </div>
+                    <div class="card-body">
+                        {% for product in pending_products|slice:":5" %}
+                        <div class="activity-item">
+                            <span class="item-name">{{ product.product_name }}</span>
+                            <span class="item-meta">by {{ product.farmer.username }}</span>
+                            <span class="item-amount">Rs.{{ product.price }}</span>
+                        </div>
+                        {% empty %}
+                        <p class="empty-text">No pending products</p>
+                        {% endfor %}
+                    </div>
+                    <button class="view-all-btn" onclick="switchTab('product-approvals')">View All</button>
+                </div>
+
+                <!-- Farmer Requests -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-plus"></i> Farmer Requests</h3>
+                        <span class="count-badge">{{ farmer_requests.count }} pending</span>
+                    </div>
+                    <div class="card-body">
+                        {% for req in farmer_requests|slice:":5" %}
+                        <div class="activity-item">
+                            <span class="item-name">{{ req.full_name }}</span>
+                            <span class="item-meta">{{ req.farm_name }}</span>
+                        </div>
+                        {% empty %}
+                        <p class="empty-text">No pending requests</p>
+                        {% endfor %}
+                    </div>
+                    <button class="view-all-btn" onclick="switchTab('farmer-requests')">View All</button>
+                </div>
+
+                <!-- Best Sellers -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-trophy"></i> Best Sellers</h3>
+                    </div>
+                    <div class="card-body">
+                        {% for product in bestsellers %}
+                        <div class="activity-item">
+                            <span class="item-name">{{ product.name }}</span>
+                            <span class="item-meta">Sold: {{ product.total_sold|default:"0" }}</span>
+                        </div>
+                        {% empty %}
+                        <p class="empty-text">No sales data yet</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            {% if low_stock_items %}
+            <div class="alert-banner">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Low Stock Alert:</strong>
+                {% for item in low_stock_items %}
+                {{ item.product.name }} ({{ item.available_quantity }} {{ item.units }}){% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- ========== CUSTOMER ORDERS TAB ========== -->
+        <section id="tab-orders" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-shopping-basket"></i> Customer Orders</h2>
+
+            <!-- Order Stats -->
+            <div class="stats-bar">
+                <div class="stat-pill" onclick="filterOrders('all')">All: <strong>{{ order_counts.all }}</strong></div>
+                <div class="stat-pill new" onclick="filterOrders('PLACED')">New: <strong>{{ order_counts.new }}</strong></div>
+                <div class="stat-pill packed" onclick="filterOrders('PACKED')">Packed: <strong>{{ order_counts.packed }}</strong></div>
+                <div class="stat-pill shipped" onclick="filterOrders('SHIPPED')">Shipped: <strong>{{ order_counts.shipped }}</strong></div>
+                <div class="stat-pill out" onclick="filterOrders('OUT_FOR_DELIVERY')">Out: <strong>{{ order_counts.out_for_delivery }}</strong></div>
+                <div class="stat-pill delivered" onclick="filterOrders('DELIVERED')">Delivered: <strong>{{ order_counts.delivered }}</strong></div>
+                <div class="stat-pill cancelled" onclick="filterOrders('CANCELLED')">Cancelled: <strong>{{ order_counts.cancelled }}</strong></div>
+            </div>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="orderSearch" placeholder="Search by order ID or customer name..." onkeyup="searchTable('ordersTable', this.value)">
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr data-status="{{ order.status }}">
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.name }}</td>
+                            <td>{{ order.phone }}</td>
+                            <td class="address-cell">{{ order.address }}</td>
+                            <td class="items-cell">
+                                {% for item in order.items.all %}
+                                    {{ item.product.name }} (x{{ item.quantity }})<br>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </td>
+                            <td>Rs.{{ order.total_amount }}</td>
+                            <td><span class="status-badge {{ order.status|lower }}">{{ order.status }}</span></td>
+                            <td>{{ order.created_at|date:"d M Y, H:i" }}</td>
+                            <td class="action-cell">
+                                {% if order.status == "PLACED" %}
+                                    <a href="{% url 'update_order_status' order.id 'PACKED' %}" class="btn-action pack">Pack</a>
+                                    <a href="{% url 'update_order_status' order.id 'CANCELLED' %}" class="btn-action cancel">Cancel</a>
+                                {% elif order.status == "PACKED" %}
+                                    <a href="{% url 'update_order_status' order.id 'SHIPPED' %}" class="btn-action ship">Ship</a>
+                                {% elif order.status == "SHIPPED" %}
+                                    <a href="{% url 'update_order_status' order.id 'OUT_FOR_DELIVERY' %}" class="btn-action out">Out</a>
+                                {% elif order.status == "OUT_FOR_DELIVERY" %}
+                                    <a href="{% url 'update_order_status' order.id 'DELIVERED' %}" class="btn-action deliver">Deliver</a>
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="9" class="empty-cell">No orders found</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== FARMER REQUESTS TAB ========== -->
+        <section id="tab-farmer-requests" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-user-plus"></i> Farmer Requests</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Farm Name</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for farmer in farmer_requests %}
+                        <tr>
+                            <td>{{ farmer.full_name }}</td>
+                            <td>{{ farmer.farm_name }}</td>
+                            <td>{{ farmer.phone }}</td>
+                            <td>{{ farmer.farm_location }}</td>
+                            <td>{{ farmer.created_at|date:"d M Y" }}</td>
+                            <td class="action-cell">
+                                <a href="{% url 'approve_farmer' farmer.id %}" class="btn-action approve">Approve</a>
+                                <a href="{% url 'reject_farmer' farmer.id %}" class="btn-action reject" onclick="return confirm('Reject this request?')">Reject</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="empty-cell">No pending farmer requests</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== ALL FARMERS TAB ========== -->
+        <section id="tab-farmers" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-users"></i> All Farmers</h2>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search farmers..." onkeyup="searchTable('farmersTable', this.value)">
+            </div>
+            <div class="table-responsive">
+                <table class="data-table" id="farmersTable">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Farm Name</th>
+                            <th>Location</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for farmer in all_farmers %}
+                        <tr>
+                            <td>{{ farmer.username }}</td>
+                            <td>{{ farmer.email }}</td>
+                            <td>{{ farmer.farmer_profile.farm_name|default:"-" }}</td>
+                            <td>{{ farmer.farmer_profile.address|default:"-" }}</td>
+                            <td>{{ farmer.date_joined|date:"d M Y" }}</td>
+                            <td class="action-cell">
+                                <a href="{% url 'remove_farmer_role' farmer.id %}" class="btn-action reject" onclick="return confirm('Remove farmer role from {{ farmer.username }}? They will become a customer.')">Remove Role</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="empty-cell">No farmers registered</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== PRODUCT APPROVALS TAB ========== -->
+        <section id="tab-product-approvals" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-seedling"></i> Product Approvals</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Farmer</th>
+                            <th>Qty</th>
+                            <th>Unit</th>
+                            <th>Price</th>
+                            <th>Admin Qty</th>
+                            <th>Message</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in pending_products %}
+                        <tr>
+                            <form method="POST" action="{% url 'admin_products' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                <td>{{ product.product_name }}</td>
+                                <td>{{ product.farmer.username }}</td>
+                                <td>{{ product.available_quantity }}</td>
+                                <td>{{ product.units }}</td>
+                                <td>Rs.{{ product.price }}</td>
+                                <td><input type="number" name="admin_quantity" class="table-input" required></td>
+                                <td><input type="text" name="admin_message" class="table-input" placeholder="Optional"></td>
+                                <td class="action-cell">
+                                    <button type="submit" name="action" value="approve" class="btn-action approve">Approve</button>
+                                    <button type="submit" name="action" value="reject" class="btn-action reject" onclick="return confirm('Reject this product?')">Reject</button>
+                                </td>
+                            </form>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="8" class="empty-cell">No products pending approval</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== PLATFORM PRODUCTS TAB ========== -->
+        <section id="tab-platform-products" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-store"></i> Platform Products</h2>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search products..." onkeyup="searchTable('productsTable', this.value)">
+            </div>
+            <div class="table-responsive">
+                <table class="data-table" id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Discount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in published_products %}
+                        <tr>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.category.name|default:"-" }}</td>
+                            <td>Rs.{{ product.price }}</td>
+                            <td>{% if product.discount_price %}Rs.{{ product.discount_price }}{% else %}-{% endif %}</td>
+                            <td><span class="status-badge published">Published</span></td>
+                            <td class="action-cell">
+                                <a href="{% url 'edit_shop_product' product.id %}" class="btn-action edit">Edit</a>
+                                <a href="{% url 'delete_shop_product' product.id %}" class="btn-action reject" onclick="return confirm('Delete this product?')">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="empty-cell">No published products</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== INVENTORY TAB ========== -->
+        <section id="tab-inventory" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-warehouse"></i> Inventory</h2>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search inventory..." onkeyup="searchTable('inventoryTable', this.value)">
+            </div>
+            <div class="table-responsive">
+                <table class="data-table" id="inventoryTable">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Total Qty</th>
+                            <th>Available</th>
+                            <th>Unit</th>
+                            <th>Farmer</th>
+                            <th>Stock Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in inventory_items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.available_quantity }}</td>
+                            <td>{{ item.units }}</td>
+                            <td>{{ item.farmer.username|default:"-" }}</td>
+                            <td>
+                                {% if item.available_quantity|floatformat:0 == "0" %}
+                                    <span class="status-badge cancelled">Out of Stock</span>
+                                {% elif item.available_quantity|floatformat:0 < "10" %}
+                                    <span class="status-badge pending">Low Stock</span>
+                                {% else %}
+                                    <span class="status-badge delivered">In Stock</span>
+                                {% endif %}
+                            </td>
+                            <td class="action-cell">
+                                {% if item.product and item.product.source_inventory %}
+                                    <span class="btn-action" style="opacity:0.6;cursor:not-allowed;">✔ Added</span>
+                                {% elif item.available_quantity > 0 %}
+                                    <a href="{% url 'add_platform_product_from_inventory' item.id %}" class="btn-action approve">Add to Platform</a>
+                                {% else %}
+                                    <span class="btn-action" style="opacity:0.6;cursor:not-allowed;">Out of Stock</span>
+                                {% endif %}
+                                <a href="{% url 'delete_inventory' item.id %}" class="btn-action reject" onclick="return confirm('Delete this inventory item?')">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="7" class="empty-cell">No inventory items</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== FEEDBACK TAB ========== -->
+        <section id="tab-feedback" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-comments"></i> Feedback & Complaints</h2>
+
+            <div class="feedback-tabs">
+                <button class="fb-tab active" onclick="switchFeedbackTab('inbox')">Inbox ({{ feedback_inbox.count }})</button>
+                <button class="fb-tab" onclick="switchFeedbackTab('history')">History ({{ feedback_history.count }})</button>
+            </div>
+
+            <div id="feedback-inbox" class="feedback-panel active">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in feedback_inbox %}
+                            <tr>
+                                <td>{{ c.fullname }}</td>
+                                <td>{{ c.email }}</td>
+                                <td><span class="type-badge {{ c.message_type }}">{{ c.message_type|title }}</span></td>
+                                <td>{{ c.subject }}</td>
+                                <td class="msg-cell">{{ c.message|truncatechars:50 }}</td>
+                                <td>{{ c.created_at|date:"d M Y" }}</td>
+                                <td class="action-cell">
+                                    <button class="btn-action edit" onclick="openReplyModal({{ c.id }}, '{{ c.fullname|escapejs }}', '{{ c.email|escapejs }}', '{{ c.subject|escapejs }}', '{{ c.message|escapejs }}')">Reply</button>
+                                    <a href="{% url 'delete_complaint' c.id %}" class="btn-action reject" onclick="return confirm('Delete?')">Delete</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="7" class="empty-cell">No pending messages</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="feedback-history" class="feedback-panel">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in feedback_history %}
+                            <tr>
+                                <td>{{ c.fullname }}</td>
+                                <td>{{ c.email }}</td>
+                                <td><span class="type-badge {{ c.message_type }}">{{ c.message_type|title }}</span></td>
+                                <td>{{ c.subject }}</td>
+                                <td class="msg-cell">{{ c.message|truncatechars:50 }}</td>
+                                <td>{{ c.created_at|date:"d M Y" }}</td>
+                                <td class="action-cell">
+                                    <a href="{% url 'delete_complaint' c.id %}" class="btn-action reject" onclick="return confirm('Delete?')">Delete</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="7" class="empty-cell">No history</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- REPLY MODAL -->
+<div id="replyModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-reply"></i> Reply to Message</h3>
+            <span class="close-modal" onclick="closeReplyModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="sender-info">
+                <p><strong>From:</strong> <span id="modalName"></span></p>
+                <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+                <p><strong>Subject:</strong> <span id="modalSubject"></span></p>
+            </div>
+            <div class="original-msg">
+                <label>Original Message</label>
+                <div id="modalMessage" class="msg-box"></div>
+            </div>
+            <form method="POST" id="replyForm" action="">
+                {% csrf_token %}
+                <div class="reply-area">
+                    <label>Your Reply</label>
+                    <textarea name="reply" rows="5" required placeholder="Type your reply..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeReplyModal()">Cancel</button>
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Reply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== TAB SWITCHING =====
+function switchTab(tabId) {
+    // Hide all tab contents
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    // Remove active from all nav items
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    // Show selected tab
+    document.getElementById('tab-' + tabId).classList.add('active');
+    // Activate nav item
+    document.querySelector('.nav-item[data-tab="' + tabId + '"]').classList.add('active');
+    // Save to localStorage
+    localStorage.setItem('adminActiveTab', tabId);
+}
+
+// Restore last active tab on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const lastTab = localStorage.getItem('adminActiveTab');
+    if (lastTab) {
+        switchTab(lastTab);
+    }
+});
+
+// ===== TABLE SEARCH =====
+function searchTable(tableId, query) {
+    const table = document.getElementById(tableId);
+    if (!table) return;
+    const rows = table.querySelectorAll('tbody tr');
+    const lowerQuery = query.toLowerCase();
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(lowerQuery) ? '' : 'none';
+    });
+}
+
+// ===== ORDER FILTER BY STATUS =====
+function filterOrders(status) {
+    const table = document.getElementById('ordersTable');
+    if (!table) return;
+    const rows = table.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+        if (status === 'all') {
+            row.style.display = '';
+        } else {
+            row.style.display = row.getAttribute('data-status') === status ? '' : 'none';
+        }
+    });
+}
+
+// ===== FEEDBACK SUB-TABS =====
+function switchFeedbackTab(tab) {
+    document.querySelectorAll('.feedback-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.fb-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('feedback-' + tab).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// ===== REPLY MODAL =====
+function openReplyModal(id, name, email, subject, message) {
+    document.getElementById('modalName').textContent = name;
+    document.getElementById('modalEmail').textContent = email;
+    document.getElementById('modalSubject').textContent = subject;
+    document.getElementById('modalMessage').textContent = message;
+    document.getElementById('replyForm').action = "{% url 'reply_complaint' 0 %}".replace('/0/', '/' + id + '/');
+    document.getElementById('replyModal').style.display = 'flex';
+}
+
+function closeReplyModal() {
+    document.getElementById('replyModal').style.display = 'none';
+}
+
+window.onclick = function(e) {
+    const modal = document.getElementById('replyModal');
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>
+

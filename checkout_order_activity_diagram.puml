@@ -1,0 +1,46 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Checkout & Order Placement - Core Business Activity
+
+start
+
+:User initiates checkout (POST /checkout/);
+
+:Verify user authentication;
+if () then (authenticated)
+  :Retrieve cart items;
+
+  if () then (not empty)
+    :Collect shipping and payment details;
+
+    :Calculate subtotal from cart;
+    :Calculate delivery charge;
+    :Calculate discount amount;
+    :Compute total amount;
+
+    :Create ShopOrder (status = PLACED);
+
+    :Validate inventory for each item;
+    if () then (sufficient)
+      :Create ShopOrderItem records;
+      :Deduct stock from inventory;
+      :Clear user cart;
+      :Return order placed success;
+    else (insufficient)
+      :Return stock error response;
+    endif
+
+  else (empty)
+    :Return cart empty error;
+  endif
+
+else (not authenticated)
+  :Return login required error;
+endif
+
+stop
+
+@enduml

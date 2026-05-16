@@ -1,0 +1,258 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Terms & Conditions - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/terms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= HEADER SECTION ================= -->
+<section class="terms-header">
+    {% if user.is_authenticated %}
+    <a href="{% url 'user_home' %}" class="home-btn">
+        <i class="fas fa-home"></i>
+    </a>
+    {% else %}
+    <a href="{% url 'home' %}" class="home-btn">
+        <i class="fas fa-home"></i>
+    </a>
+    {% endif %}
+    <div class="header-content">
+        <h1><i class="fas fa-file-contract"></i> Terms & Conditions</h1>
+        <p>Last updated: January 2026</p>
+    </div>
+</section>
+
+<!-- ================= TERMS CONTENT SECTION ================= -->
+<section class="terms-container">
+<div class="terms-box">
+
+<div class="intro-text">
+    <p>
+        Welcome to <strong>Krishi Mart</strong> — a two-sided agricultural marketplace that bridges the gap between farmers and buyers. Our platform operates on a <strong>B2B + B2C model</strong>: farmers supply fresh produce to our shopkeeper (admin), who then curates and sells these products to end customers. By accessing or using Krishi Mart, you agree to these Terms & Conditions in full.
+    </p>
+</div>
+
+<!-- ===== SECTION 1 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">1</span> About Krishi Mart</h2>
+    <p>
+        Krishi Mart operates as an intermediary agricultural marketplace with two distinct flows:
+    </p>
+    <ul>
+        <li><strong>B2B (Farmer to Shopkeeper):</strong> Verified farmers propose agricultural products to Krishi Mart's shopkeeper with available quantity and market-based pricing per unit. The shopkeeper reviews, approves with desired quantity and pickup schedule, and collects products via cash payment.</li>
+        <li><strong>B2C (Shop to Customer):</strong> Products sourced from approved farmer inventory are curated, priced, and listed on the Krishi Mart platform for customers to browse and purchase. All customer-facing sales are handled exclusively by Krishi Mart.</li>
+    </ul>
+    <p>
+        <strong>Important:</strong> Farmers do not sell directly to customers on the platform. All farmer transactions are conducted solely with Krishi Mart's authorized shopkeeper.
+    </p>
+</div>
+
+<!-- ===== SECTION 2 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">2</span> User Registration & Accounts</h2>
+    <ul>
+        <li>Users must register with a valid email address and phone number to access platform features.</li>
+        <li>Account verification is completed via <strong>OTP (One-Time Password)</strong> sent to the registered mobile number.</li>
+        <li>You are responsible for maintaining the confidentiality of your login credentials.</li>
+        <li>Each user may maintain only one account. Duplicate accounts may be suspended.</li>
+        <li>Account information including profile picture, address, and contact details can be updated through the Profile Dashboard.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 3 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">3</span> Farmer Registration & Approval</h2>
+    <p>
+        Users who wish to supply products as farmers must submit a <strong>"Become a Farmer"</strong> request. This process includes:
+    </p>
+    <ul>
+        <li>Submitting accurate personal and farm-related information through the FarmerRequest form.</li>
+        <li>Providing valid identification and address proof when requested.</li>
+        <li>Waiting for <strong>admin verification</strong> which may include phone calls or farm visits.</li>
+        <li>Upon approval, the user gains Farmer Dashboard access while retaining full customer privileges.</li>
+    </ul>
+    <p>
+        Krishi Mart reserves the right to reject farmer applications, suspend farming privileges, or remove farmer accounts if inaccurate information is provided or platform policies are violated.
+    </p>
+</div>
+
+<!-- ===== SECTION 4 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">4</span> Farmer Supply Process (B2B)</h2>
+    <p>
+        Once approved as a farmer, the product supply workflow is as follows:
+    </p>
+    <ul>
+        <li><strong>Product Proposal:</strong> Farmers submit product details including name, price per unit (based on current market rates), and available quantity.</li>
+        <li><strong>Admin Review:</strong> The shopkeeper reviews proposals in the Inventory section for price fairness, quality, and availability.</li>
+        <li><strong>Approval Terms:</strong> If satisfied, the shopkeeper enters the <strong>"Quantity Wanted"</strong> and specifies a <strong>"Pickup Date & Time"</strong> for collection.</li>
+        <li><strong>Farmer Preparation:</strong> Approved farmers view pickup details in their dashboard and prepare the exact quantity by the scheduled date and time.</li>
+        <li><strong>Collection & Payment:</strong> Krishi Mart's authorized personnel or delivery partner collects the prepared products and makes <strong>cash payment</strong> to the farmer at pickup.</li>
+        <li><strong>Rejection:</strong> If the proposal does not meet requirements, the shopkeeper may reject it with status updated accordingly.</li>
+    </ul>
+    <p>
+        Farmers are responsible for ensuring product quality, accurate quantity, and readiness by the agreed pickup schedule. Failure to comply may affect future proposal approvals.
+    </p>
+</div>
+
+<!-- ===== SECTION 5 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">5</span> Platform Products & Inventory</h2>
+    <p>
+        Products available for customer purchase on the platform originate from approved farmer supply:
+    </p>
+    <ul>
+        <li>Admin adds approved farmer products to the platform by creating a <strong>ShopProduct</strong> listing.</li>
+        <li>Platform listings include: product name, category, price, discount price, unit (Kg/Gram/Liter/Piece), image, description, producer name, origin, and farming method (Organic/Natural/Regular).</li>
+        <li>Prices on the platform include Krishi Mart's operational margin over the farmer's supply price.</li>
+        <li>Product availability is subject to seasonal supply and farmer inventory levels.</li>
+        <li>Krishi Mart reserves the right to delist products that violate quality standards or receive repeated customer complaints.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 6 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">6</span> Customer Orders & Payments</h2>
+    <ul>
+        <li>Customers browse the <strong>ShopProduct catalog</strong> and add items to their cart.</li>
+        <li>At checkout, customers provide delivery name, address, and phone number.</li>
+        <li><strong>Cash on Delivery (COD)</strong> is the only available payment method for customer orders.</li>
+        <li>Orders are confirmed only after successful placement. Order status can be tracked: <strong>PLACED → PACKED → SHIPPED → DELIVERED</strong>.</li>
+        <li>We reserve the right to cancel orders due to stock unavailability, pricing errors, or suspicious activity.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 7 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">7</span> Delivery Policy</h2>
+    <ul>
+        <li>Customers must provide accurate and complete delivery addresses at checkout.</li>
+        <li>Deliveries are made exclusively to the address specified in the order.</li>
+        <li>Delivery timelines are estimates and may vary due to weather, logistics, or high demand periods.</li>
+        <li>The customer or an authorized person must be available to receive the order and make COD payment.</li>
+        <li>Delays caused by incorrect addresses or unavailability at delivery time are the customer's responsibility.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 8 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">8</span> Returns, Refunds & Complaints</h2>
+    <ul>
+        <li>Return requests for perishable goods must be initiated within <strong>48 hours</strong> of delivery.</li>
+        <li>Products must be returned in their original condition with intact packaging where applicable.</li>
+        <li>Refunds are processed within 5-7 business days after approval.</li>
+        <li>Complaints about product quality, delivery issues, or platform experience can be submitted through the <strong>Contact/Feedback</strong> form.</li>
+        <li>Krishi Mart reviews all complaints and responds within a reasonable timeframe.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 9 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">9</span> Kisan Community</h2>
+    <p>
+        Approved farmers may optionally create a public profile in the <strong>Kisan Community</strong>:
+    </p>
+    <ul>
+        <li>Farmers can share their farming story, methods, farm details, and photos.</li>
+        <li>Profiles are visible to customers for informational and trust-building purposes only.</li>
+        <li>Kisan Community profiles do not enable direct sales or transactions between farmers and customers.</li>
+        <li>Krishi Mart reserves the right to remove profiles containing false claims or inappropriate content.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 10 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">10</span> User Conduct & Prohibited Activities</h2>
+    <p>All users of Krishi Mart agree NOT to:</p>
+    <ul>
+        <li>Provide false, misleading, or fraudulent information during registration, checkout, or farmer application.</li>
+        <li>Use the platform for illegal, harmful, or abusive purposes.</li>
+        <li>Attempt to bypass OTP verification or any platform security measure.</li>
+        <li>Interfere with website functionality, security, or other users' accounts.</li>
+        <li>Submit product proposals for non-agricultural, counterfeit, or prohibited items.</li>
+        <li>Manipulate ratings, post fake reviews, or engage in deceptive practices.</li>
+    </ul>
+    <p>Violation may result in immediate account suspension, termination, or legal action.</p>
+</div>
+
+<!-- ===== SECTION 11 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">11</span> Admin Rights & Platform Management</h2>
+    <ul>
+        <li>Krishi Mart administrators have full authority to manage user accounts, farmer approvals, product listings, and orders.</li>
+        <li>Admins review and approve or reject all farmer product proposals based on quality, price, and availability.</li>
+        <li>Platform-wide announcements, promotions, and policy updates are administered through the Admin Dashboard.</li>
+        <li>Administrators monitor customer complaints and feedback to maintain platform integrity.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 12 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">12</span> Data Privacy & Security</h2>
+    <ul>
+        <li>Personal data is collected solely for account management, order processing, and service improvement.</li>
+        <li>Phone numbers are used for OTP verification and delivery coordination.</li>
+        <li>We do not sell, rent, or share personal data with third parties for marketing purposes.</li>
+        <li>Data may be disclosed when required by law or to protect platform security.</li>
+        <li>Users can update or delete their profile information through the Profile Dashboard.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 13 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">13</span> Limitation of Liability</h2>
+    <ul>
+        <li>Krishi Mart is not liable for natural factors affecting agricultural produce quality such as seasonality, weather conditions, or pest damage.</li>
+        <li>We do not guarantee uninterrupted platform availability and are not responsible for temporary service disruptions.</li>
+        <li>Product quality claims for platform-listed items are handled per our Returns & Complaints policy.</li>
+        <li>Use of the platform is at your own risk.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 14 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">14</span> Termination</h2>
+    <ul>
+        <li>Users may deactivate their account at any time through profile settings.</li>
+        <li>Krishi Mart may suspend or terminate accounts without notice for terms violations.</li>
+        <li>Upon farmer account termination, pending product proposals and approved pickups may be cancelled.</li>
+        <li>Upon customer account termination, pending orders will be handled according to our refund policy.</li>
+    </ul>
+</div>
+
+<!-- ===== SECTION 15 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">15</span> Changes to Terms</h2>
+    <p>
+        Krishi Mart may update these Terms & Conditions periodically to reflect new features, legal requirements, or operational changes. Continued use of the platform after updates constitutes acceptance of the revised terms. Users are encouraged to review this page regularly.
+    </p>
+</div>
+
+<!-- ===== SECTION 16 ===== -->
+<div class="terms-section">
+    <h2><span class="section-num">16</span> Governing Law</h2>
+    <p>
+        These Terms & Conditions are governed by the laws of the Republic of India. Any disputes arising from the use of Krishi Mart shall be subject to the exclusive jurisdiction of courts in Maharashtra, India.
+    </p>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="terms-contact">
+    <h3><i class="fas fa-envelope"></i> Questions About These Terms?</h3>
+    <p>If you have any questions, concerns, or feedback regarding these Terms & Conditions, please contact us through our {% if user.is_authenticated %}<a href="{% url 'user_contact' %}">Contact Page</a>{% else %}<a href="{% url 'contact' %}">Contact Page</a>{% endif %}.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+{% include 'footer.html' %}
+
+</body>
+</html>
+

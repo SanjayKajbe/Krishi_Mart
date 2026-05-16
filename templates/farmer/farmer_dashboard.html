@@ -1,0 +1,629 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/farmer_dashboard.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+  <div class="header-left">
+    <a href="{% url 'user_home' %}"><i class="fas fa-home"></i> Home</a>
+    <h1><span class="header-icon">🌾</span> Farmer Dashboard</h1>
+  </div>
+  <div class="profile-box">Welcome, {{ request.user.username }}</div>
+</div>
+
+<!-- ================= DASHBOARD WRAPPER ================= -->
+<div class="dashboard-wrapper">
+
+  <!-- ================= SIDEBAR ================= -->
+  <div class="sidebar">
+    <button class="tab-btn active" onclick="openTab(event,'overview')">
+      <span class="tab-icon">📊</span> Overview
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'add_product')">
+      <span class="tab-icon">➕</span> Add Product
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'my_products')">
+      <span class="tab-icon">📦</span> My Products
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'approved_products')">
+      <span class="tab-icon">✅</span> Approved Products
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'orders')">
+      <span class="tab-icon">🛒</span> Orders
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'sales_history')">
+      <span class="tab-icon">📈</span> Sales History
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'farmer_profile')">
+      <span class="tab-icon">👤</span> Farmer Profile
+    </button>
+  </div>
+
+  <!-- ================= CONTENT AREA ================= -->
+  <div class="content-area">
+
+    <!-- ========== OVERVIEW TAB ========== -->
+    <div id="overview" class="tab-panel" style="display:block;">
+      <h2>Dashboard Overview</h2>
+
+      <!-- Alerts Panel -->
+      {% if pending_products > 0 or low_stock_products or new_orders_count > 0 %}
+      <div class="alerts-panel">
+        <h3>🔔 Notifications</h3>
+        <div class="alerts-grid">
+          {% if pending_products > 0 %}
+          <div class="alert-card alert-warning">
+            <span class="alert-icon">⏳</span>
+            <div>
+              <p class="alert-title">{{ pending_products }} product{{ pending_products|pluralize }} pending approval</p>
+              <a href="#approved_products" onclick="document.querySelector('.tab-btn[onclick*=approved_products]').click()" class="alert-link">View Details →</a>
+            </div>
+          </div>
+          {% endif %}
+          {% if low_stock_products %}
+          <div class="alert-card alert-danger">
+            <span class="alert-icon">⚠️</span>
+            <div>
+              <p class="alert-title">{{ low_stock_products|length }} product{{ low_stock_products|length|pluralize }} running low on stock</p>
+              <a href="#my_products" onclick="document.querySelector('.tab-btn[onclick*=my_products]').click()" class="alert-link">Restock Now →</a>
+            </div>
+          </div>
+          {% endif %}
+          {% if new_orders_count > 0 %}
+          <div class="alert-card alert-success">
+            <span class="alert-icon">🛒</span>
+            <div>
+              <p class="alert-title">{{ new_orders_count }} new order{{ new_orders_count|pluralize }} this week</p>
+              <a href="#orders" onclick="document.querySelector('.tab-btn[onclick*=orders]').click()" class="alert-link">View Orders →</a>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <h3>Total Products</h3>
+          <p>{{ total_products }}</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#16a34a;">✅</div>
+          <h3>Approved</h3>
+          <p>{{ approved_products }}</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#f59e0b;">⏳</div>
+          <h3>Pending</h3>
+          <p>{{ pending_products }}</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#3b82f6;">🛒</div>
+          <h3>Total Orders</h3>
+          <p>{{ total_orders }}</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#8b5cf6;">₹</div>
+          <h3>Revenue</h3>
+          <p>₹{{ total_revenue }}</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#ef4444;">📊</div>
+          <h3>Total Sales</h3>
+          <p>{{ total_sales }}</p>
+        </div>
+      </div>
+
+      <!-- Recent Orders Mini Section -->
+      {% if recent_orders %}
+      <div class="recent-orders-section">
+        <h3>Recent Orders</h3>
+        <div class="table-wrap compact-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Buyer</th>
+                <th>Total</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for o in recent_orders %}
+              <tr>
+                <td>{{ o.product.product_name }}</td>
+                <td>{{ o.quantity }}</td>
+                <td>{{ o.buyer_name }}</td>
+                <td>₹{{ o.total_price }}</td>
+                <td>{{ o.order_date|date:"d M Y" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- ========== ADD PRODUCT TAB ========== -->
+    <div id="add_product" class="tab-panel">
+      <h2>Add New Product</h2>
+      <form method="POST" action="{% url 'add_product' %}" enctype="multipart/form-data" class="form-card">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" name="product_name" placeholder="Enter product name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (₹)</label>
+            <input type="number" name="price" placeholder="Enter price" required>
+          </div>
+          <div class="form-group">
+            <label>Available Quantity</label>
+            <input type="number" name="available_quantity" placeholder="Enter quantity" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Units</label>
+          <select name="units">
+            <option value="Kg">Kg</option>
+            <option value="Quintal">Quintal</option>
+            <option value="Ton">Ton</option>
+            <option value="Dozen">Dozen</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Product Image</label>
+          <input type="file" name="image" accept="image/*">
+          <small class="help-text">Upload a clear photo of your product (optional)</small>
+        </div>
+        <button type="submit" class="btn-primary">Add Product</button>
+      </form>
+    </div>
+
+    <!-- ========== MY PRODUCTS TAB ========== -->
+    <div id="my_products" class="tab-panel">
+      <h2>My Products</h2>
+
+      {% if edit_product %}
+      <div class="form-card edit-form">
+        <h3>Edit Product: {{ edit_product.product_name }}</h3>
+        <form method="POST" action="{% url 'edit_product' edit_product.id %}" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" name="product_name" value="{{ edit_product.product_name }}" required>
+            </div>
+            <div class="form-group">
+              <label>Price (₹)</label>
+              <input type="number" name="price" value="{{ edit_product.price }}" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Available Quantity</label>
+              <input type="number" name="available_quantity" value="{{ edit_product.available_quantity }}" required>
+            </div>
+            <div class="form-group">
+              <label>Units</label>
+              <input type="text" name="units" value="{{ edit_product.units }}" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Product Image</label>
+            <input type="file" name="image" accept="image/*">
+            {% if edit_product.image %}
+            <small class="help-text">Current image will be kept if no new image is selected</small>
+            {% endif %}
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Update Product</button>
+            <a href="{% url 'farmer_dashboard' %}" class="btn-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+      {% endif %}
+
+      <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+          <div class="product-img-wrap">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+            {% else %}
+            <img src="{% static 'images/no-image.png' %}" alt="No Image">
+            {% endif %}
+          </div>
+          <h3>{{ product.product_name }}</h3>
+          <p><b>Price:</b> ₹{{ product.price }}</p>
+          <p><b>Qty:</b> {{ product.available_quantity }} {{ product.units }}</p>
+          <div class="stock-bar-wrap">
+            <div class="stock-bar" style="width:{{ product.available_quantity }}%;"></div>
+          </div>
+          <p><b>Status:</b>
+            {% if product.is_approved %}
+              <span class="badge approved">Approved</span>
+            {% else %}
+              <span class="badge pending">Pending</span>
+            {% endif %}
+          </p>
+          <div class="actions">
+            <a href="?edit={{ product.id }}#my_products" class="btn-edit">Edit</a>
+            <a href="{% url 'delete_product' product.id %}" class="btn-delete" onclick="return confirm('Delete this product?')">Delete</a>
+          </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+          <span class="empty-icon">📦</span>
+          <p>No products added yet.</p>
+          <a href="#add_product" onclick="document.querySelector('.tab-btn[onclick*=add_product]').click()" class="btn-primary">Add Your First Product</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ========== APPROVED PRODUCTS TAB ========== -->
+    <div id="approved_products" class="tab-panel">
+      <h2>Approved Products</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Message</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in approved_products_list %}
+            <tr>
+              <td>{{ p.product_name }}</td>
+              <td>{{ p.admin_quantity|default:"Not Set" }}</td>
+              <td>{{ p.admin_message|default:"No Message" }}</td>
+              <td><span class="badge approved">Approved</span></td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4" class="empty-cell">No approved products</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========== ORDERS TAB ========== -->
+    <div id="orders" class="tab-panel">
+      <h2>Orders</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Buyer</th>
+              <th>Total</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in orders %}
+            <tr>
+              <td>{{ o.product.product_name }}</td>
+              <td>{{ o.quantity }}</td>
+              <td>{{ o.buyer_name }}</td>
+              <td>₹{{ o.total_price }}</td>
+              <td>{{ o.order_date|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="empty-cell">No orders yet</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========== SALES HISTORY TAB ========== -->
+    <div id="sales_history" class="tab-panel">
+      <h2>Sales History</h2>
+      <div class="summary-cards">
+        <div class="summary-card">
+          <div class="summary-icon">💰</div>
+          <h3>Total Sales</h3>
+          <p>₹{{ total_sales_amount }}</p>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon">🛒</div>
+          <h3>Total Orders</h3>
+          <p>{{ total_orders_count }}</p>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon">📊</div>
+          <h3>Average</h3>
+          <p>₹{{ avg_sale|floatformat:2 }}</p>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-wrap">
+          <h4 class="chart-title">Daily Sales (Last 10 Days)</h4>
+          <canvas id="salesChart"></canvas>
+        </div>
+        <div class="chart-wrap">
+          <h4 class="chart-title">Monthly Revenue Trend</h4>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Top Selling Products -->
+      {% if top_selling_products %}
+      <div class="top-products-section">
+        <h3>🏆 Top Selling Products</h3>
+        <div class="top-products-grid">
+          {% for tp in top_selling_products %}
+          <div class="top-product-card">
+            <div class="top-rank">#{{ forloop.counter }}</div>
+            <h4>{{ tp.product__product_name }}</h4>
+            <p>{{ tp.total_qty }} units sold</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="btn-group">
+        <a href="{% url 'delete_old_sales' %}" class="btn-danger" onclick="return confirm('Delete sales older than 10 days?')">Delete Old Sales</a>
+        <a href="{% url 'download_sales' %}" class="btn-primary">Download Report</a>
+      </div>
+    </div>
+
+    <!-- ========== FARMER PROFILE TAB ========== -->
+    <div id="farmer_profile" class="tab-panel">
+      <h2>Farmer Profile</h2>
+
+      <!-- PROFILE VIEW -->
+      <div id="profileView" class="profile-view-card">
+        <div class="profile-header">
+          <div class="profile-avatar">
+            {% if profile.profile_image %}
+            <img src="{{ profile.profile_image.url }}" alt="{{ profile.farm_name }}">
+            {% else %}
+            <img src="{% static 'images/no-image.png' %}" alt="No Image">
+            {% endif %}
+          </div>
+          <div class="profile-title">
+            <h3>{{ profile.farm_name|default:"Not Set" }}</h3>
+            <span class="profile-user">{{ request.user.get_full_name|default:request.user.username }}</span>
+          </div>
+        </div>
+
+        <div class="profile-details-grid">
+          <div class="profile-detail">
+            <span class="detail-label">📍 Farm Address</span>
+            <p>{{ profile.address|default:"Not provided" }}</p>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-label">📏 Total Area</span>
+            <p>{{ profile.total_area|default:"Not provided" }}</p>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-label">🌱 Crop Cycle</span>
+            <p>{{ profile.crop_cycle|default:"Not provided" }}</p>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-label">🌿 Agriculture Method</span>
+            <p>{{ profile.agriculture_method|default:"Not provided" }}</p>
+          </div>
+        </div>
+
+        {% if profile.bio %}
+        <div class="profile-bio">
+          <span class="detail-label">📖 Your Story</span>
+          <p>{{ profile.bio|linebreaks }}</p>
+        </div>
+        {% endif %}
+
+        {% if profile.farm_photo %}
+        <div class="profile-farm-photo">
+          <span class="detail-label">🏞️ Farm Photo</span>
+          <img src="{{ profile.farm_photo.url }}" alt="Farm Photo">
+        </div>
+        {% endif %}
+
+        <div class="profile-actions">
+          <button type="button" class="btn-primary" onclick="showProfileEdit()">✏️ Edit Profile</button>
+        </div>
+      </div>
+
+      <!-- EDIT FORM (hidden by default) -->
+      <div id="profileEditForm" class="form-card profile-form" style="display:none;">
+        <h3>Edit Profile</h3>
+        <form method="POST" action="{% url 'fill_farmer_profile' %}" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <label>Farm Name</label>
+              {{ form.farm_name }}
+            </div>
+            <div class="form-group">
+              <label>Total Area</label>
+              {{ form.total_area }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Farm Address</label>
+            {{ form.address }}
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Crop Cycle</label>
+              {{ form.crop_cycle }}
+            </div>
+            <div class="form-group">
+              <label>Method</label>
+              {{ form.agriculture_method }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Your Story</label>
+            {{ form.bio }}
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Profile Image</label>
+              {{ form.profile_image }}
+              {% if profile.profile_image %}
+              <small class="help-text">Current image will be kept if no new image is selected</small>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label>Farm Photo</label>
+              {{ form.farm_photo }}
+              {% if profile.farm_photo %}
+              <small class="help-text">Current photo will be kept if no new photo is selected</small>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Profile</button>
+            <button type="button" class="btn-secondary" onclick="showProfileView()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /dashboard-wrapper -->
+
+<script>
+/* ========== TAB SWITCHING ========== */
+function openTab(evt, tabId) {
+  var panels = document.getElementsByClassName("tab-panel");
+  for (var i = 0; i < panels.length; i++) {
+    panels[i].style.display = "none";
+  }
+  var buttons = document.getElementsByClassName("tab-btn");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  document.getElementById(tabId).style.display = "block";
+  evt.currentTarget.classList.add("active");
+  window.location.hash = tabId;
+}
+
+/* Profile view/edit toggle */
+function showProfileEdit() {
+  document.getElementById('profileView').style.display = 'none';
+  document.getElementById('profileEditForm').style.display = 'block';
+}
+function showProfileView() {
+  document.getElementById('profileEditForm').style.display = 'none';
+  document.getElementById('profileView').style.display = 'block';
+}
+
+/* Restore tab from hash */
+window.onload = function() {
+  var hash = window.location.hash.replace('#','');
+  if(hash) {
+    var btn = document.querySelector('.tab-btn[onclick*="'+hash+'"]');
+    if(btn) btn.click();
+  }
+
+  /* ========== CHART.JS INITIALIZATION ========== */
+  // Daily Sales Bar Chart
+  var ctx1 = document.getElementById('salesChart');
+  if(ctx1) {
+    var labels = {{ labels|safe }};
+    var data = {{ data|safe }};
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Sales (₹)',
+          data: data,
+          backgroundColor: 'rgba(46,125,50,0.7)',
+          borderColor: '#2e7d32',
+          borderWidth: 1,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' }
+          },
+          x: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  // Monthly Revenue Line Chart
+  var ctx2 = document.getElementById('monthlyChart');
+  if(ctx2) {
+    var mLabels = {{ monthly_labels|safe }};
+    var mData = {{ monthly_data|safe }};
+    new Chart(ctx2, {
+      type: 'line',
+      data: {
+        labels: mLabels,
+        datasets: [{
+          label: 'Revenue (₹)',
+          data: mData,
+          backgroundColor: 'rgba(59,130,246,0.1)',
+          borderColor: '#3b82f6',
+          borderWidth: 3,
+          pointBackgroundColor: '#3b82f6',
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' }
+          },
+          x: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+};
+</script>
+
+</body>
+</html>
+

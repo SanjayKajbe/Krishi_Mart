@@ -1,0 +1,62 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Farmer Registration Request - Become a Farmer Flow
+
+start
+
+:User navigates to Become Farmer page;
+
+:Check authentication;
+if () then (authenticated)
+  :Check current role;
+  
+  if () then (customer)
+    :Display farmer application form;
+
+    :User enters farm details;
+    :Optionally upload images;
+
+    :Submit application;
+
+    if () then (valid data)
+      :Create FarmerRequest record;
+      :Create or update FarmerProfile;
+      :Set status = PENDING;
+
+      :Show submission success;
+      :Notify admin;
+
+      :Wait for admin review;
+
+      if () then (approved)
+        :Update user role to FARMER;
+        :Delete FarmerRequest;
+        :Show approval notification;
+        :Redirect to farmer dashboard;
+
+      else (rejected)
+        :Delete FarmerRequest;
+        :Show rejection notification;
+        :Redirect to user home;
+
+      endif
+
+    else (invalid)
+      :Show validation errors;
+    endif
+
+  else (already farmer)
+    :Show already farmer message;
+    :Redirect to farmer dashboard;
+  endif
+
+else (guest)
+  :Request user login;
+endif
+
+stop
+
+@enduml

@@ -1,0 +1,63 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Farmer Product Submission - Core Farmer Activity
+
+start
+
+:Farmer navigates to Add Product;
+
+:Check authentication;
+if () then (authenticated)
+  :Verify farmer role;
+  
+  if () then (farmer)
+    :Display product submission form;
+
+    :Farmer enters product details;
+    :Optionally upload product image;
+
+    :Submit product form;
+
+    if () then (valid data)
+      :Create Product record;
+      :Set is_approved = False;
+      :Save product;
+
+      :Show submission success;
+
+      :Navigate to product list;
+
+      if () then (edit)
+        :Select product to edit;
+        :Update product fields;
+
+        if () then (valid changes)
+          :Save updated product;
+        else (invalid)
+          :Show validation errors;
+        endif
+
+      else (delete)
+        :Select product to delete;
+        :Confirm deletion;
+        :Remove product record;
+      endif
+
+    else (invalid)
+      :Show form validation errors;
+    endif
+
+  else (not farmer)
+    :Show access denied;
+  endif
+
+else (guest)
+  :Request user login;
+endif
+
+stop
+
+@enduml

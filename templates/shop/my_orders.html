@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{% static 'css/my_orders.css' %}">
+</head>
+
+<body>
+
+<h2 class="page-title">📦 My Orders</h2>
+
+<div class="orders-container">
+
+    <!-- LEFT SIDE: ORDER LIST -->
+    <div class="orders-list">
+
+        {% for order in orders %}
+
+        <div class="order-card" onclick="showDetails({{ order.id }})">
+
+            <p><b>Order #{{ order.id }}</b></p>
+            <p>₹{{ order.total_amount }}</p>
+            <p>{{ order.payment_method }}</p>
+            <small>{{ order.created_at }}</small>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- RIGHT SIDE: ORDER DETAILS -->
+    <div class="order-details">
+
+        <h3>Order Details</h3>
+
+        <div id="details-box">
+            <p>Select an order to view details</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PASS DATA FROM DJANGO TO JS -->
+<script>
+
+const ordersData = {
+    {% for order in orders %}
+    "{{ order.id }}": {
+        name: "{{ order.name }}",
+        phone: "{{ order.phone }}",
+        address: "{{ order.address|escapejs }}",
+        payment: "{{ order.payment_method }}",
+        total: "{{ order.total_amount }}",
+        items: [
+            {% for item in order.shoporderitem_set.all %}
+            {
+                product: "{{ item.product.name }}",
+                quantity: "{{ item.quantity }}",
+                price: "{{ item.price }}"
+            },
+            {% endfor %}
+        ]
+    },
+    {% endfor %}
+};
+
+function showDetails(orderId){
+
+    let order = ordersData[orderId];
+
+    let html = `
+        <p><b>Name:</b> ${order.name}</p>
+        <p><b>Phone:</b> ${order.phone}</p>
+        <p><b>Address:</b> ${order.address}</p>
+        <p><b>Payment:</b> ${order.payment}</p>
+        <p><b>Total:</b> ₹${order.total}</p>
+
+        <hr>
+
+        <h4>Products:</h4>
+    `;
+
+    order.items.forEach(item => {
+        html += `
+            <div class="item">
+                ${item.product} (Qty: ${item.quantity}) - ₹${item.price}
+            </div>
+        `;
+    });
+
+    document.getElementById("details-box").innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kisan Community - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/kisan_community.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+{% if user.is_authenticated %}
+    {% include 'users/user_navbar.html' %}
+{% else %}
+    {% include 'navbar.html' %}
+{% endif %}
+
+<!-- ================= BACK BUTTON ================= -->
+<div class="community-back-btn">
+    {% if user.is_authenticated %}
+        <a href="{% url 'user_home' %}"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    {% else %}
+        <a href="{% url 'home' %}"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    {% endif %}
+</div>
+
+<!-- ================= PAGE HEADER ================= -->
+<section class="community-header">
+    <div class="community-header-content">
+        <h1><i class="fas fa-users"></i> Kisan Community</h1>
+        <p>Meet the dedicated farmers who bring fresh, organic produce to your table</p>
+    </div>
+</section>
+
+<!-- ================= FARMERS LIST ================= -->
+<section class="community-container">
+    {% for farmer in farmers %}
+
+    <!-- Farmer Row: Alternate layout -->
+    <div class="farmer-row {% if forloop.counter|divisibleby:2 %}farmer-row-reverse{% endif %}">
+
+        <!-- Image Side -->
+        <div class="farmer-image-side">
+            <div class="farmer-image-wrapper">
+                {% if farmer.farm_photo %}
+                    <img src="{{ farmer.farm_photo.url }}" alt="{{ farmer.farm_name }}">
+                {% elif farmer.profile_image %}
+                    <img src="{{ farmer.profile_image.url }}" alt="{{ farmer.farm_name }}">
+                {% elif farmer.user.profile_picture %}
+                    <img src="{{ farmer.user.profile_picture.url }}" alt="{{ farmer.farm_name }}">
+                {% else %}
+                    <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                {% endif %}
+            </div>
+            <span class="farm-badge"><i class="fas fa-tractor"></i> {{ farmer.total_area }}</span>
+        </div>
+
+        <!-- Info Side -->
+        <div class="farmer-info-side">
+            <div class="farmer-info-header">
+                <h2>{{ farmer.farm_name }}</h2>
+                <span class="farmer-name">by {{ farmer.user.get_full_name|default:farmer.user.username }}</span>
+            </div>
+
+            <div class="farmer-details">
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Address</strong>
+                        <p>{{ farmer.address }}</p>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-seedling"></i>
+                    <div>
+                        <strong>Crop Cycle</strong>
+                        <p>{{ farmer.crop_cycle|default:"Not specified" }}</p>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <strong>Agriculture Method</strong>
+                        <p>{{ farmer.agriculture_method|default:"Not specified" }}</p>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <div>
+                        <strong>Total Area</strong>
+                        <p>{{ farmer.total_area }}</p>
+                    </div>
+                </div>
+            </div>
+
+            {% if farmer.bio %}
+            <div class="farmer-bio">
+                <h4><i class="fas fa-quote-left"></i> About the Farmer</h4>
+                <p>{{ farmer.bio|linebreaks }}</p>
+            </div>
+            {% endif %}
+
+            <div class="farmer-meta">
+                <span class="joined-date"><i class="far fa-calendar-alt"></i> Joined {{ farmer.created_at|date:"F Y" }}</span>
+            </div>
+        </div>
+
+    </div>
+
+    {% empty %}
+    <div class="no-farmers">
+        <i class="fas fa-seedling"></i>
+        <h2>No Farmers Yet</h2>
+        <p>Our Kisan Community is growing. Check back soon to meet our farmers!</p>
+        <a href="{% url 'home' %}" class="btn-back-home">Back to Home</a>
+    </div>
+    {% endfor %}
+</section>
+
+<!-- ================= FOOTER ================= -->
+{% include 'footer.html' %}
+
+</body>
+</html>
+

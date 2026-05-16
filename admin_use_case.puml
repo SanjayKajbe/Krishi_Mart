@@ -1,0 +1,115 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam linetype ortho
+
+actor "Admin\n(Shopkeeper)" as Admin
+
+rectangle "Krishi Mart System" {
+
+    package "1. Authentication" {
+        usecase "Login" as UC_Login
+        usecase "Logout" as UC_Logout
+    }
+
+    package "2. Dashboard & Analytics" {
+        usecase "View Admin Dashboard" as UC_Dashboard
+        usecase "View Revenue" as UC_Revenue
+        usecase "View Bestsellers" as UC_Bestsellers
+        usecase "View Total Orders Today" as UC_TodayOrders
+    }
+
+    package "3. Order Management" {
+        usecase "View Customer Orders" as UC_ViewOrders
+        usecase "View Order Details" as UC_OrderDetails
+        usecase "Update Order Status" as UC_UpdateStatus
+    }
+
+    package "4. Farmer Management" {
+        usecase "View Farmer Requests" as UC_FarmerReq
+        usecase "Approve Farmer" as UC_ApproveFarmer
+        usecase "Reject Farmer" as UC_RejectFarmer
+        usecase "View All Farmers" as UC_AllFarmers
+        usecase "Remove Farmer Role" as UC_RemoveFarmer
+    }
+
+    package "5. Farmer Product Approval" {
+        usecase "View Pending Products" as UC_PendingProd
+        usecase "Approve Product" as UC_ApproveProd
+        usecase "Reject Product" as UC_RejectProd
+        usecase "Enter Required Qty & Delivery Date" as UC_EnterQtyDate
+    }
+
+    package "6. Inventory Management" {
+        usecase "View Inventory" as UC_ViewInventory
+        usecase "Add Inventory to Platform" as UC_AddToPlatform
+        usecase "Delete Inventory Item" as UC_DelInventory
+        usecase "Receive Low Stock Alerts" as UC_LowStock
+    }
+
+    package "7. Platform Product Management" {
+        usecase "Fill Platform Product Form" as UC_FillForm
+        usecase "Manage Platform Products" as UC_ManageProd
+        usecase "Edit Shop Product" as UC_EditProd
+        usecase "Delete Shop Product" as UC_DelProd
+        usecase "Search Products" as UC_SearchProd
+    }
+
+    package "8. Complaint & Feedback" {
+        usecase "View Complaints" as UC_ViewComplaints
+        usecase "Reply to Complaint" as UC_Reply
+        usecase "Resolve Complaint" as UC_Resolve
+        usecase "Delete Complaint" as UC_DelComplaint
+    }
+
+    ' Include relationships for Admin core flows
+    UC_ApproveProd ..> UC_EnterQtyDate : <<include>>
+    UC_AddToPlatform ..> UC_FillForm : <<include>>
+    UC_LowStock ..> UC_ViewInventory : <<extend>>
+}
+
+' --- Admin actor connections ---
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_Dashboard
+Admin --> UC_Revenue
+Admin --> UC_Bestsellers
+Admin --> UC_TodayOrders
+Admin --> UC_ViewOrders
+Admin --> UC_OrderDetails
+Admin --> UC_UpdateStatus
+Admin --> UC_FarmerReq
+Admin --> UC_ApproveFarmer
+Admin --> UC_RejectFarmer
+Admin --> UC_AllFarmers
+Admin --> UC_RemoveFarmer
+Admin --> UC_PendingProd
+Admin --> UC_ApproveProd
+Admin --> UC_RejectProd
+Admin --> UC_ViewInventory
+Admin --> UC_AddToPlatform
+Admin --> UC_DelInventory
+Admin --> UC_LowStock
+Admin --> UC_ManageProd
+Admin --> UC_EditProd
+Admin --> UC_DelProd
+Admin --> UC_SearchProd
+Admin --> UC_ViewComplaints
+Admin --> UC_Reply
+Admin --> UC_Resolve
+Admin --> UC_DelComplaint
+
+note bottom of UC_ApproveProd
+  Upon approval, product automatically 
+  enters Inventory with farmer details.
+end note
+
+note bottom of UC_AddToPlatform
+  Admin fills detailed form (Category, Price, 
+  Unit, Image, Description, Farming Method) 
+  to publish product on platform.
+end note
+
+@enduml
+

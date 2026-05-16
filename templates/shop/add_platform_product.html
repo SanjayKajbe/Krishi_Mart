@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+    <link rel="stylesheet" href="{% static 'css/add_product.css' %}?v=2">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Product (Shopkeeper)</h2>
+
+        {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="hidden" name="id" value="{{ product_id }}">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-box">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if form.errors %}
+        <div style="color:red;">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <div class="form-wrapper">
+
+        <div class="card">
+
+            <h3>Product Details</h3>
+
+            <label>Product Name</label>
+            <input type="text" value="{{ fixed_product_name }}" readonly>
+
+            <label>Category</label>
+            {{ form.category }}
+
+            <label>Price</label>
+            {{ form.price }}
+
+            <label>Discount Price</label>
+            {{ form.discount_price }}
+
+            <label>Unit</label>
+            {{ form.unit }}
+
+            <label>Product Image</label>
+            {{ form.image }}
+
+        </div>
+
+        <div class="card">
+
+            <h3>Description</h3>
+
+            <label>Producer Name</label>
+            {{ form.producer_name }}
+
+            <label>Origin</label>
+            {{ form.origin }}
+
+           <label>Farming Method</label> 
+                <select name="farming_method">
+                    <option value="">Select (Optional)</option> 
+                    <option value="Organic">Organic</option>
+                    <option value="Natural">Natural Farming</option> 
+                    <option value="Regular">Regular</option>
+                </select>
+
+            <label>Basic Details</label>
+            {{ form.description }}
+
+        </div>
+
+    </div>
+
+    <div class="btn-group">
+        <button type="submit" name="save_add">Add Product</button>
+        <button type="submit" name="save_continue">Save & Add Another</button>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">Back</a>
+    </div>
+
+</form>
+
+</div>
+
+</body>
+</html>

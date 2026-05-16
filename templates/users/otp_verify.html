@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/otp_verify.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="otp-page">
+    <!-- Left Side - Branding -->
+    <div class="otp-brand">
+        <a href="{% url 'login' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Login
+        </a>
+        <div class="brand-content">
+            <div class="brand-logo">
+                <i class="fas fa-leaf"></i>
+                <span>Krishi Mart</span>
+            </div>
+            <div class="brand-icon-big">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h1>Verify Your<br><span class="highlight">Identity</span></h1>
+            <p class="brand-tagline">We've sent a 6-digit OTP to your email. Enter it below to verify and proceed securely.</p>
+        </div>
+    </div>
+
+    <!-- Right Side - Form -->
+    <div class="otp-form-section">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="icon-circle">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h2>Enter OTP</h2>
+                <p>Type the 6-digit code we sent to your registered email address.</p>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                </div>
+            {% endif %}
+
+            {% if success %}
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> {{ success }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="otp-box">
+                    <input class="otp-input" type="text" name="otp1" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+                    <input class="otp-input" type="text" name="otp2" maxlength="1" inputmode="numeric">
+                    <input class="otp-input" type="text" name="otp3" maxlength="1" inputmode="numeric">
+                    <input class="otp-input" type="text" name="otp4" maxlength="1" inputmode="numeric">
+                    <input class="otp-input" type="text" name="otp5" maxlength="1" inputmode="numeric">
+                    <input class="otp-input" type="text" name="otp6" maxlength="1" inputmode="numeric">
+                </div>
+
+                <button type="submit" class="btn-verify">
+                    <i class="fas fa-check"></i> Verify OTP
+                </button>
+            </form>
+
+            <div class="resend-section">
+                <p id="timer">Resend OTP in 30s</p>
+                <button id="resendBtn" class="btn-resend" disabled>
+                    <i class="fas fa-redo"></i> Resend OTP
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const inputs = document.querySelectorAll(".otp-input");
+
+// Auto move + only numbers
+inputs.forEach((input, index) => {
+    input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        if (input.value.length === 1 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        }
+    });
+
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && input.value === "" && index > 0) {
+            inputs[index - 1].focus();
+        }
+    });
+
+    // Handle paste
+    input.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const data = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 6);
+        data.split('').forEach((char, i) => {
+            if (inputs[i]) inputs[i].value = char;
+        });
+        if (inputs[data.length - 1]) inputs[data.length - 1].focus();
+    });
+});
+
+// Timer logic
+let time = 30;
+let timer = document.getElementById("timer");
+let btn = document.getElementById("resendBtn");
+
+let countdown = setInterval(() => {
+    time--;
+    timer.innerText = "Resend OTP in " + time + "s";
+
+    if (time <= 0) {
+        clearInterval(countdown);
+        timer.innerText = "Didn't receive the code?";
+        btn.disabled = false;
+    }
+}, 1000);
+
+// Resend button
+btn.addEventListener("click", () => {
+    window.location.href = "/resend-otp/";
+});
+</script>
+
+</body>
+</html>
+

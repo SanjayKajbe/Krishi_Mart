@@ -1,0 +1,225 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{% static 'css/product_page.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    {% include 'users/user_navbar.html' %}
+
+    <div class="container">
+
+        <!-- Sidebar Categories -->
+        <div class="sidebar">
+
+            <h3>Categories</h3>
+
+            <ul>
+
+                <li>
+                    <a href="{% url 'user_home' %}">Home</a>
+                </li>
+
+                <li class="{% if not active_category %}active-category{% endif %}">
+                    <a href="/products/">All Products</a>
+                </li>
+
+                {% for category in categories %}
+                <li class="{% if active_category == category.id|stringformat:'s' %}active-category{% endif %}">
+                    <a href="/products/?category={{ category.id }}">
+                        {{ category.name }}
+                    </a>
+                </li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- Product Area -->
+        <div class="product-area">
+
+            {% if messages %}
+            <div class="cart-message">
+                {% for message in messages %}
+                <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="product-grid">
+
+                {% for product in products %}
+
+                <!-- ✅ FIXED: Removed stock-based blur class -->
+                <div class="product-card">
+
+                    {% if product.discount_price %}
+                    <div class="discount-badge">
+                        {{ product.discount_percentage }}% OFF
+                    </div>
+                    {% endif %}
+
+                    <a href="{% url 'product_detail' product.id %}" class="product-link">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}">
+                        {% else %}
+                            <img src="{% static 'images/no-image.png' %}">
+                        {% endif %}
+
+                        <h4>{{ product.name }}</h4>
+
+                    </a>
+
+                    <div class="price-section">
+
+                        {% if product.discount_price %}
+                            <span class="old-price">₹{{ product.price }}</span>
+                            <span class="new-price">₹{{ product.discount_price }}/{{ product.unit }}</span>
+                        {% else %}
+                            <span class="new-price">₹{{ product.price }}/{{ product.unit }}</span>
+                        {% endif %}
+
+                        <p style="font-size: 13px;">
+                            {% if product.stock == 0 %}
+                                <span style="color:red;">Out of Stock</span>
+
+                            {% elif product.stock <= 10 %}
+                                <span style="color:orange;">
+                                    Only {{ product.stock }} {{ product.unit }} left
+                                </span>
+
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                    <div class="cart-row">
+
+                        <form action="{% url 'add_to_cart' product.id %}" method="POST">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="category" value="{{ active_category }}">
+
+                            <div class="cart-controls">
+
+                                <div class="qty-box">
+                                    <button type="button" onclick="decreaseQty(this)">▬</button>
+                                    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+                                    <button type="button" onclick="increaseQty(this)">✚</button>
+                                </div>
+
+                                <!-- ✅ FIXED: Always show Add to Cart button -->
+                                {% if product.stock > 0 %}
+                                    <button class="cart-btn"
+                                        type="button"
+                                        onclick="addToCartWithPopup(
+                                            this,
+                                            '{{ product.name }}',
+                                            '{% if product.image %}{{ product.image.url }}{% else %}{% static "images/no-image.png" %}{% endif %}',
+                                            '{{ product.unit }}'
+                                        )">
+                                        Add To Cart
+                                    </button>
+                                {% else %}
+                                    <button class="cart-btn" disabled style="background-color: gray;">
+                                        Out of Stock
+                                    </button>
+                                {% endif %}
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+                <p>No products found.</p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quantity Script -->
+    <script>
+        function increaseQty(button) {
+            let input = button.parentElement.querySelector("input");
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQty(button) {
+            let input = button.parentElement.querySelector("input");
+            if (input.value > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+    </script>
+
+    <!-- Add to Cart Popup Script -->
+    <script>
+        function addToCartWithPopup(button, name, image, unit) {
+
+            let form = button.closest("form");
+            let popup = document.getElementById("cart-popup");
+            let qty = form.querySelector("input[name='quantity']").value;
+
+            document.getElementById("popup-name").innerText = name;
+            document.getElementById("popup-img").src = image;
+
+            document.getElementById("popup-msg").innerText =
+                qty + " " + unit + " " + name + " successfully added to your cart";
+
+            popup.style.display = "block";
+
+            setTimeout(function () {
+                form.submit();
+            }, 2000);
+        }
+    </script>
+
+    <!-- Popup UI -->
+    <div id="cart-popup" class="cart-popup">
+
+        <div class="popup-box">
+
+            <div class="popup-header">
+                <span>✓ Product added to cart</span>
+            </div>
+
+            <div class="popup-body">
+
+                <img id="popup-img" src="">
+
+                <div class="popup-info">
+                    <h4 id="popup-name"></h4>
+                    <p id="popup-msg">Successfully added to your cart</p>
+                </div>
+
+            </div>
+
+            <button onclick="openCart()" class="checkout-btn">
+                Go To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    {% include 'footer.html' %}
+
+</body>
+</html>

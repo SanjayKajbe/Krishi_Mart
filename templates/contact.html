@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+{% if user.is_authenticated %}
+{% include 'users/user_navbar.html' %}
+{% else %}
+{% include 'navbar.html' %}
+{% endif %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="contact-hero">
+    <div class="contact-hero-overlay"></div>
+    <div class="contact-hero-content">
+        <h2>Get in Touch</h2>
+        <h1>We Are Here to <span class="highlight">Help You</span></h1>
+        <p>Have feedback, a complaint, or just want to reach out? We are always listening. Your voice helps us grow.</p>
+    </div>
+</section>
+
+<!-- ================= CONTACT INFO CARDS ================= -->
+<section class="contact-info-section">
+    <div class="contact-container">
+        <div class="info-card">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Our Address</h3>
+            <p>Krishi Mart Headquarters<br>Maharashtra, India</p>
+        </div>
+        <div class="info-card">
+            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+            <h3>Phone</h3>
+            <p>+91 7028290058</p>
+        </div>
+        <div class="info-card">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <h3>Email</h3>
+            <p>support@krishimart.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= MESSAGE TYPE CARDS ================= -->
+<section class="message-types">
+    <div class="contact-container">
+        <div class="section-label">How Can We Help?</div>
+        <h2 class="section-title">Choose Your Message Type</h2>
+        <div class="type-cards">
+            <div class="type-card" onclick="selectType('feedback')">
+                <div class="type-icon green"><i class="fas fa-comment-dots"></i></div>
+                <h3>Feedback</h3>
+                <p>Share your experience and suggestions to help us improve.</p>
+            </div>
+            <div class="type-card" onclick="selectType('complaint')">
+                <div class="type-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3>Complaint</h3>
+                <p>Report an issue with your order, product, or service.</p>
+            </div>
+            <div class="type-card" onclick="selectType('contact')">
+                <div class="type-icon blue"><i class="fas fa-headset"></i></div>
+                <h3>General Contact</h3>
+                <p>Ask questions, make inquiries, or just say hello.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT FORM SECTION ================= -->
+<section class="contact-form-section">
+    <div class="contact-container">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h2>Send Us a Message</h2>
+                <p>Fill out the form below and we will respond within 24-48 hours.</p>
+            </div>
+
+            <!-- Django Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <i class="fas fa-info-circle"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" id="contactForm">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" name="fullname" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Message Type</label>
+                        <select name="message_type" id="messageType" required>
+                            <option value="feedback">Feedback</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="contact">General Contact</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Subject</label>
+                        <input type="text" name="subject" placeholder="Brief subject" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label><i class="fas fa-edit"></i> Your Message</label>
+                    <textarea name="message" placeholder="Describe your feedback, complaint, or inquiry in detail..." rows="6" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SUPPORT MESSAGE ================= -->
+<section class="support-section">
+    <div class="contact-container">
+        <div class="support-box">
+            <i class="fas fa-clock"></i>
+            <h3>We Respond Within 24-48 Hours</h3>
+            <p>Your feedback and concerns are important to us. Our team reviews every message carefully.</p>
+        </div>
+    </div>
+</section>
+
+{% include 'footer.html' %}
+
+<script>
+function selectType(type) {
+    document.getElementById('messageType').value = type;
+    document.querySelectorAll('.type-card').forEach(card => card.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+}
+</script>
+
+</body>
+</html>
+

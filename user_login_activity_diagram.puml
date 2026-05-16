@@ -1,0 +1,58 @@
+@startuml
+
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+
+title User Login Activity Diagram (Customer / Farmer)
+
+start
+
+:User opens /login/ page;
+
+if (User already authenticated?) then (Yes)
+  if (Role = ADMIN?) then (Yes)
+    :Redirect to admin_dashboard;
+    stop
+  else (No)
+    :Redirect to user_home;
+    stop
+  endif
+else (No)
+  :System renders login form;
+  note right
+    Fields:
+    - username
+    - password
+    - CSRF token
+  end note
+
+  :User enters username and password;
+  :Submit POST /login/;
+  :Create AuthenticationForm(request, data=request.POST);
+
+  if (Form valid?) then (No)
+    :Render login page again;
+    :Display field / non-field errors;
+    stop
+  else (Yes)
+    :Get authenticated user;
+
+    if (Role = ADMIN?) then (Yes)
+      :Redirect to admin_dashboard;
+      stop
+    else (No)
+      if (is_verified = False?) then (Yes)
+        :Add message "Please verify your email first";
+        :Redirect to login page;
+        stop
+      else (No)
+        :login(request, user);
+        :Redirect to user_home;
+        stop
+      endif
+    endif
+  endif
+endif
+
+@enduml
+

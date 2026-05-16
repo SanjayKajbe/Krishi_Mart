@@ -1,0 +1,634 @@
+{% load static %}
+{% load math_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Mart Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/user_navbar.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</head>
+<body>
+    <header>
+
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+
+        <!-- Left: Home + Logo -->
+        <div class="nav-left">
+            <a href="{% url 'user_home' %}" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">Krishi Mart</span>
+            </a>
+        </div>
+
+        <!-- Center: Search -->
+        <form class="search-area" action="{% url 'product_page' %}" method="GET">
+            <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q|default:'' }}">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+
+        <!-- Right: Profile, Cart, Logout -->
+        <div class="nav-right">
+
+            <!-- Profile -->
+            <a href="{% url 'profile_dashboard' %}" class="nav-icon-link">
+                <i class="fas fa-user-circle"></i>
+                <span>Profile</span>
+                {% if orders_count > 0 %}
+                    <span class="nav-badge">{{ orders_count }}</span>
+                {% endif %}
+            </a>
+
+            <!-- Cart -->
+            <a href="javascript:void(0)" onclick="openCart()" class="nav-icon-link cart-link-nav">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Cart</span>
+                {% if cart_count > 0 %}
+                    <span class="nav-badge">{{ cart_count }}</span>
+                {% endif %}
+            </a>
+
+            <!-- Logout -->
+            <a href="{% url 'logout' %}" class="nav-icon-link logout-link-nav">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Navbar -->
+    <div class="bottom-navbar">
+        <div class="categories">
+
+            <!-- Fruits -->
+            <div class="category-item">
+                <span><i class="fas fa-apple-alt"></i> Fruits</span>
+                <div class="dropdown">
+                    <a href="#">Apple</a>
+                    <a href="#">Orange</a>
+                    <a href="#">Banana</a>
+                    <a href="#">Cherry</a>
+                    <a href="#">Strawberry</a>
+                    <a href="#">Grapes</a>
+                </div>
+            </div>
+
+            <!-- Vegetables -->
+            <div class="category-item">
+                <span><i class="fas fa-carrot"></i> Vegetables</span>
+                <div class="dropdown">
+                    <a href="#">Ash Gourd</a>
+                    <a href="#">Broccoli</a>
+                    <a href="#">Cucumber</a>
+                    <a href="#">Potato</a>
+                    <a href="#">Capsicum</a>
+                    <a href="#">Cluster Beans</a>
+                    <a href="#">Green Peas</a>
+                    <a href="#">Ginger</a>
+                </div>
+            </div>
+
+            <!-- Dairy & Bakery -->
+            <div class="category-item">
+                <span><i class="fas fa-cheese"></i> Dairy & Bakery</span>
+                <div class="dropdown">
+                    <a href="#">Milk</a>
+                    <a href="#">Paneer</a>
+                    <a href="#">Butter</a>
+                    <a href="#">Ghee</a>
+                    <a href="#">Cheese</a>
+                    <a href="#">Bread</a>
+                    <a href="#">Curd</a>
+                </div>
+            </div>
+
+            <!-- Staples -->
+            <div class="category-item">
+                <span><i class="fas fa-seedling"></i> Staples</span>
+                <div class="dropdown">
+                    <a href="#">Rice</a>
+                    <a href="#">Wheat Flour</a>
+                    <a href="#">Sugar</a>
+                    <a href="#">Salt</a>
+                    <a href="#">Pulses</a>
+                    <a href="#">Cooking Oil</a>
+                    <a href="#">Spices</a>
+                </div>
+            </div>
+
+            <!-- Puja & Flowers -->
+            <div class="category-item">
+                <span><i class="fas fa-spa"></i> Puja & Flowers</span>
+                <div class="dropdown">
+                    <a href="#">Rose</a>
+                    <a href="#">Mogra</a>
+                    <a href="#">Marigold</a>
+                    <a href="#">Lotus</a>
+                    <a href="#">Tulsi</a>
+                    <a href="#">Jasmine</a>
+                    <a href="#">Hibiscus</a>
+                </div>
+            </div>
+
+            <!-- Become Seller / Farmer Dashboard -->
+            {% if user.is_authenticated %}
+                {% if user.role == "CUSTOMER" %}
+                    <a href="{% url 'become_farmer' %}" class="category-action-btn">
+                        <i class="fas fa-store"></i> Become a Seller
+                    </a>
+                {% elif user.role == "FARMER" %}
+                    <a href="{% url 'farmer_dashboard' %}" class="category-action-btn">
+                        <i class="fas fa-tractor"></i> Farmer Dashboard
+                    </a>
+                {% endif %}
+            {% endif %}
+
+        </div>
+
+        <!-- Contact -->
+        <div class="nav-contact">
+            <i class="fas fa-phone-alt"></i>
+            <span>+91 7028290058</span>
+        </div>
+    </div>
+
+
+
+</header>
+
+<!-- CART OVERLAY (backdrop when cart is open) -->
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER START -->
+<div id="cartDrawer" class="cart-drawer">
+
+    <!-- CART HEADER -->
+    <div class="cart-header">
+        <div class="cart-header-left">
+            <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
+            <span class="cart-count-badge">{{ cart_count }} item{{ cart_count|pluralize }}</span>
+        </div>
+        <button class="close-cart-btn" onclick="closeCart()" aria-label="Close cart">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- ===== CART ITEMS ===== -->
+    <div class="cart-items">
+        {% if cart_items %}
+            {% for item in cart_items %}
+            <div class="cart-product-card">
+                <!-- Product Image -->
+                <div class="cart-product-image">
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                    {% else %}
+                        <img src="/static/images/no-image.png" alt="No Image">
+                    {% endif %}
+                </div>
+
+                <!-- Product Info -->
+                <div class="cart-product-info">
+                    <h4 class="product-name">{{ item.product.name }}</h4>
+                    <p class="product-unit">{{ item.product.unit }}</p>
+
+                    <div class="product-price-row">
+                        {% if item.product.discount_price %}
+                            <span class="price-current">₹{{ item.product.discount_price }}</span>
+                            <span class="price-original">₹{{ item.product.price }}</span>
+                            <span class="price-save">Save ₹{{ item.product.price|sub:item.product.discount_price }}</span>
+                        {% else %}
+                            <span class="price-current">₹{{ item.product.price }}</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Quantity & Remove -->
+                    <div class="product-actions-row">
+                        <div class="qty-selector">
+                            <a href="{% url 'update_cart' item.id 'decrease' %}" class="qty-btn qty-minus">−</a>
+                            <span class="qty-value">{{ item.quantity }}</span>
+                            <a href="{% url 'update_cart' item.id 'increase' %}" class="qty-btn qty-plus">+</a>
+                        </div>
+                        <a href="{% url 'remove_from_cart' item.id %}" class="remove-link">
+                            <i class="fas fa-trash-alt"></i> Remove
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item Total -->
+                <div class="cart-product-total">
+                    ₹{{ item.total_price }}
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Free Delivery Progress -->
+            {% if subtotal < 1000 %}
+            <div class="delivery-progress">
+                <p><i class="fas fa-truck"></i> Add ₹{{ 1000|sub:subtotal }} more for <strong>FREE Delivery</strong></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ subtotal|div:10 }}%"></div>
+                </div>
+            </div>
+            {% else %}
+            <div class="delivery-free">
+                <p><i class="fas fa-check-circle"></i> <strong>You got FREE Delivery!</strong></p>
+            </div>
+            {% endif %}
+
+        {% else %}
+            <!-- EMPTY CART -->
+            <div class="empty-cart">
+                <div class="empty-icon">
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+                <h4>Your cart is empty</h4>
+                <p>Looks like you haven't added anything to your cart yet.</p>
+                <a href="{% url 'product_page' %}" onclick="closeCart()" class="continue-btn">
+                    <i class="fas fa-store"></i> Start Shopping
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- ===== CHECKOUT FORM (HIDDEN INITIALLY) ===== -->
+    <div id="checkoutSection" class="checkout-panel" style="display:none;">
+        <div class="checkout-header">
+            <h3><i class="fas fa-shipping-fast"></i> Delivery Details</h3>
+            <p class="checkout-sub">Please fill in your delivery information</p>
+        </div>
+
+        <form id="checkoutForm" onsubmit="placeOrder(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" name="email" placeholder="Enter email address" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number <span class="required">*</span></label>
+                <input type="text" name="phone" placeholder="Enter 10-digit mobile number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Full Address <span class="required">*</span></label>
+                <textarea name="address" placeholder="House no, Street, Area, City..." required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Pincode <span class="required">*</span></label>
+                    <input type="text" name="pincode" placeholder="6-digit pincode" required>
+                </div>
+                <div class="form-group">
+                    <label>Landmark</label>
+                    <input type="text" name="landmark" placeholder="Nearby landmark (optional)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method <span class="required">*</span></label>
+                <select name="payment_method" id="payment_method" onchange="toggleMap()" required>
+                    <option value="">Select payment method</option>
+                    <option value="COD">💵 Cash on Delivery</option>
+                    <option value="ONLINE">💳 Online Payment</option>
+                </select>
+            </div>
+
+            <!-- MAP SECTION (for COD) -->
+            <div id="map-section" style="display:none;">
+                <label><i class="fas fa-map-marker-alt"></i> Select Delivery Location</label>
+                <input type="text" id="placeSearch" placeholder="Search city or area...">
+                <div class="map-btn-group">
+                    <button type="button" class="btn-search" onclick="searchPlace()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button type="button" class="btn-location" onclick="getCurrentLocation()">
+                        <i class="fas fa-location-arrow"></i> My Location
+                    </button>
+                </div>
+                <div id="map"></div>
+                <input type="hidden" name="latitude" id="lat">
+                <input type="hidden" name="longitude" id="lng">
+            </div>
+
+            <div class="checkout-actions">
+                <button type="button" class="btn-back" onclick="backToCart()">
+                    <i class="fas fa-arrow-left"></i> Back to Cart
+                </button>
+                <button type="submit" class="btn-place-order">
+                    <i class="fas fa-check-circle"></i> Place Order
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ===== CART FOOTER (Price Summary + Actions) ===== -->
+    <div class="cart-footer" id="cartFooter">
+        {% if cart_items %}
+        <div class="price-summary">
+            <div class="price-row">
+                <span>Subtotal ({{ cart_count }} item{{ cart_count|pluralize }})</span>
+                <span>₹{{ subtotal }}</span>
+            </div>
+            {% if delivery_charge > 0 %}
+            <div class="price-row">
+                <span>Delivery Charge</span>
+                <span class="price-charge">₹{{ delivery_charge }}</span>
+            </div>
+            {% else %}
+            <div class="price-row">
+                <span>Delivery Charge</span>
+                <span class="price-free">FREE</span>
+            </div>
+            {% endif %}
+            {% if discount_amount > 0 %}
+            <div class="price-row discount-row">
+                <span>Discount ({{ discount_percent }}% off)</span>
+                <span class="price-discount">-₹{{ discount_amount|floatformat:2 }}</span>
+            </div>
+            {% endif %}
+            <div class="price-divider"></div>
+            <div class="price-row price-total">
+                <span>Total Amount</span>
+                <span>₹{{ total }}</span>
+            </div>
+            {% if discount_amount > 0 %}
+            <p class="savings-msg"><i class="fas fa-tag"></i> You saved ₹{{ discount_amount|floatformat:2 }} on this order!</p>
+            {% endif %}
+        </div>
+
+        <div class="cart-actions">
+            <a href="javascript:void(0)" onclick="showCheckout()" class="btn-checkout">
+                <span>Proceed to Checkout</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="/clear-cart/" class="btn-clear" onclick="return confirm('Clear all items from cart?')">
+                <i class="fas fa-trash"></i> Clear Cart
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+<!-- CART DRAWER END -->
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    if(localStorage.getItem("cart_open") === "true"){
+        document.getElementById("cartDrawer").classList.add("open");
+    }
+
+});
+
+function openCart(){
+    document.getElementById("cartDrawer").classList.add("open");
+    document.getElementById("cartOverlay").classList.add("active");
+    document.body.style.overflow = "hidden";
+    localStorage.setItem("cart_open","true");
+}
+
+function closeCart(){
+    document.getElementById("cartDrawer").classList.remove("open");
+    document.getElementById("cartOverlay").classList.remove("active");
+    document.body.style.overflow = "";
+    localStorage.setItem("cart_open","false");
+}
+
+</script>
+<script>
+
+// CLICK OUTSIDE TO CLOSE CART
+document.addEventListener("click", function(event){
+    let cart = document.getElementById("cartDrawer");
+    let cartButton = document.querySelector(".cart-link-nav");
+    let overlay = document.getElementById("cartOverlay");
+
+    if (cart.classList.contains("open")) {
+        let isClickInsideCart = cart.contains(event.target);
+        let isClickOnCartButton = cartButton && cartButton.contains(event.target);
+        let isClickOnOverlay = overlay.contains(event.target);
+
+        if (!isClickInsideCart && !isClickOnCartButton) {
+            closeCart();
+        }
+    }
+});
+
+</script>
+
+<script>
+
+document.querySelectorAll(".qty-btn").forEach(button => {
+
+button.addEventListener("click", function(e){
+
+e.preventDefault();
+
+let url = this.getAttribute("href");
+
+fetch(url)
+.then(response => response.text())
+.then(data => {
+
+location.reload(); // simple refresh of cart only
+
+});
+
+});
+
+});
+
+</script>
+
+<!---------------------- CHECKOUT SYSTEM ------------->
+
+<script>
+
+// SHOW CHECKOUT
+function showCheckout(){
+
+    let cartItems = document.querySelectorAll(".cart-product-card");
+
+    if(cartItems.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    document.querySelector(".cart-items").style.display = "none";
+    document.querySelector(".cart-footer").style.display = "none";
+    document.getElementById("checkoutSection").style.display = "block";
+}
+
+// BACK TO CART
+function backToCart(){
+    document.querySelector(".cart-items").style.display = "block";
+    document.querySelector(".cart-footer").style.display = "block";
+    document.getElementById("checkoutSection").style.display = "none";
+}
+
+// SHOW MAP ON COD
+function toggleMap(){
+    let method = document.getElementById("payment_method").value;
+
+    if(method === "COD"){
+        document.getElementById("map-section").style.display = "block";
+        loadMap();
+    }else{
+        document.getElementById("map-section").style.display = "none";
+    }
+}
+
+// LOAD LEAFLET MAP
+function loadMap(){
+
+    if(window.mapLoaded) return;
+
+    window.map = L.map('map').setView([20.5937, 78.9629], 5);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    window.marker;
+
+    map.on('click', function(e){
+
+        let lat = e.latlng.lat;
+        let lng = e.latlng.lng;
+
+        setMarker(lat, lng);
+        getAddress(lat, lng);
+    });
+
+    window.mapLoaded = true;
+}
+
+function setMarker(lat, lng){
+
+    document.getElementById("lat").value = lat;
+    document.getElementById("lng").value = lng;
+
+    if(window.marker){
+        marker.setLatLng([lat, lng]);
+    }else{
+        window.marker = L.marker([lat, lng], {draggable:true}).addTo(map);
+
+        marker.on('dragend', function(){
+            let pos = marker.getLatLng();
+            getAddress(pos.lat, pos.lng);
+        });
+    }
+
+    map.setView([lat, lng], 15);
+}
+
+function getAddress(lat, lng){
+
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.display_name){
+            document.querySelector("textarea[name='address']").value = data.display_name;
+        }
+
+    });
+}
+
+function getCurrentLocation(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(function(position){
+
+            let lat = position.coords.latitude;
+            let lng = position.coords.longitude;
+
+            setMarker(lat, lng);
+            getAddress(lat, lng);
+
+        });
+
+    }
+}
+
+function searchPlace(){
+
+    let place = document.getElementById("placeSearch").value;
+
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${place}`)
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.length > 0){
+
+            let lat = data[0].lat;
+            let lon = data[0].lon;
+
+            setMarker(lat, lon);
+            getAddress(lat, lon);
+
+        }else{
+            alert("Location not found");
+        }
+
+    });
+
+}
+
+function placeOrder(event){
+
+    event.preventDefault();
+
+    let form = document.getElementById("checkoutForm");
+    let formData = new FormData(form);
+
+    fetch("/checkout/", {
+        method: "POST",
+        body: formData,
+        headers: {
+            "X-Requested-With": "XMLHttpRequest"
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.status === "success"){
+
+            alert(data.message);
+
+            // FIX: reload page to update cart UI
+            location.reload();
+
+        }else{
+            alert(data.message);
+        }
+
+    });
+
+}
+
+</script>
+
+
+
+</body>
+</html>

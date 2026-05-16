@@ -1,0 +1,55 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Admin Product Approval & Inventory Creation
+
+start
+
+:Admin navigates to admin dashboard;
+
+:Check admin authentication;
+if () then (admin)
+  :Load pending product requests;
+
+  if () then (pending exist)
+    :Display product approval queue;
+
+    :Select product for review;
+
+    :Review product details;
+    :Set admin quantity and message;
+
+    :Choose action;
+    if () then (approve)
+      :Set is_approved = True;
+      :Save product changes;
+
+      :Create ShopProduct record;
+      :Create Inventory entry;
+      :Create Order record;
+      :Create Sale record;
+
+      :Show approval success;
+
+    else (reject)
+      :Confirm rejection;
+      :Delete product record;
+      :Show rejection success;
+    endif
+
+    :Refresh pending products list;
+
+  else (empty)
+    :Show no pending products;
+  endif
+
+else (not admin)
+  :Show access denied;
+endif
+
+stop
+
+@enduml
+

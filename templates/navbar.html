@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Mart Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+
+        <!-- Left: Logo -->
+        <div class="nav-left">
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">Krishi Mart</span>
+            </a>
+        </div>
+
+        <!-- Center: Search -->
+        <div class="search-area">
+            <input type="text" placeholder="Search products...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <!-- Right: Login & Register -->
+        <div class="nav-right">
+            <a href="{% url 'login' %}" class="auth-btn login-btn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="{% url 'register' %}" class="auth-btn register-btn">
+                <i class="fas fa-user-plus"></i> Register
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navbar -->
+    <div class="bottom-navbar">
+        <div class="categories">
+
+            <!-- Fruits -->
+            <div class="category-item">
+                <span><i class="fas fa-apple-alt"></i> Fruits</span>
+                <div class="dropdown">
+                    <a href="#">Apple</a>
+                    <a href="#">Orange</a>
+                    <a href="#">Banana</a>
+                    <a href="#">Cherry</a>
+                    <a href="#">Strawberry</a>
+                    <a href="#">Grapes</a>
+                </div>
+            </div>
+
+            <!-- Vegetables -->
+            <div class="category-item">
+                <span><i class="fas fa-carrot"></i> Vegetables</span>
+                <div class="dropdown">
+                    <a href="#">Ash Gourd</a>
+                    <a href="#">Broccoli</a>
+                    <a href="#">Cucumber</a>
+                    <a href="#">Potato</a>
+                    <a href="#">Capsicum</a>
+                    <a href="#">Cluster Beans</a>
+                    <a href="#">Green Peas</a>
+                    <a href="#">Ginger</a>
+                </div>
+            </div>
+
+            <!-- Dairy & Bakery -->
+            <div class="category-item">
+                <span><i class="fas fa-cheese"></i> Dairy & Bakery</span>
+                <div class="dropdown">
+                    <a href="#">Milk</a>
+                    <a href="#">Paneer</a>
+                    <a href="#">Butter</a>
+                    <a href="#">Ghee</a>
+                    <a href="#">Cheese</a>
+                    <a href="#">Bread</a>
+                    <a href="#">Curd</a>
+                </div>
+            </div>
+
+            <!-- Staples -->
+            <div class="category-item">
+                <span><i class="fas fa-seedling"></i> Staples</span>
+                <div class="dropdown">
+                    <a href="#">Rice</a>
+                    <a href="#">Wheat Flour</a>
+                    <a href="#">Sugar</a>
+                    <a href="#">Salt</a>
+                    <a href="#">Pulses</a>
+                    <a href="#">Cooking Oil</a>
+                    <a href="#">Spices</a>
+                </div>
+            </div>
+
+            <!-- Puja & Flowers -->
+            <div class="category-item">
+                <span><i class="fas fa-spa"></i> Puja & Flowers</span>
+                <div class="dropdown">
+                    <a href="#">Rose</a>
+                    <a href="#">Mogra</a>
+                    <a href="#">Marigold</a>
+                    <a href="#">Lotus</a>
+                    <a href="#">Tulsi</a>
+                    <a href="#">Jasmine</a>
+                    <a href="#">Hibiscus</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contact -->
+        <div class="nav-contact">
+            <i class="fas fa-phone-alt"></i>
+            <span>+91 7028290058</span>
+        </div>
+    </div>
+
+</header>
+
+</body>
+</html>
+

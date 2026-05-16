@@ -1,0 +1,68 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Add Platform Product (Inventory to Shop) - Admin Shop Management
+
+start
+
+:Admin navigates to inventory;
+
+:Check admin authentication;
+if () then (admin)
+  :Load inventory items;
+
+  if () then (items exist)
+    :Display inventory list;
+
+    :Select inventory item;
+
+    :Check if already on platform;
+    if () then (not added)
+      :Load product form;
+
+      :Admin fills product details;
+      :Select category;
+      :Set producer info;
+      :Set farming method;
+      :Upload product image;
+
+      :Submit platform product form;
+
+      if () then (valid)
+        :Save ShopProduct;
+        :Set is_published = True;
+        :Set added_by_admin = True;
+        :Link to source inventory;
+
+        :Update inventory product link;
+
+        :Show success message;
+
+        if () then (save and continue)
+          :Stay on form;
+        else (save)
+          :Redirect to dashboard;
+        endif
+
+      else (invalid)
+        :Show form errors;
+      endif
+
+    else (already added)
+      :Show already on platform message;
+      :Redirect to dashboard;
+    endif
+
+  else (empty)
+    :Show no inventory items;
+  endif
+
+else (not admin)
+  :Show access denied;
+endif
+
+stop
+
+@enduml

@@ -1,0 +1,365 @@
+/* ================= OTP VERIFY PAGE ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+/* ===== SPLIT LAYOUT ===== */
+.otp-page {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== LEFT BRANDING SIDE ===== */
+.otp-brand {
+    flex: 1;
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #4caf50 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.otp-brand::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 80%;
+    height: 150%;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transform: translateX(-3px);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    max-width: 420px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.brand-logo i {
+    font-size: 32px;
+    color: #a5d6a7;
+}
+
+.brand-content h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.brand-content h1 .highlight {
+    color: #ffeb3b;
+}
+
+.brand-tagline {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 50px;
+}
+
+.brand-icon-big {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    border: 2px solid rgba(255,255,255,0.25);
+    margin-bottom: 30px;
+}
+
+/* ===== RIGHT FORM SIDE ===== */
+.otp-form-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 30px;
+    background: #f8faf8;
+}
+
+.form-card {
+    background: white;
+    padding: 45px 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+}
+
+.form-header {
+    margin-bottom: 28px;
+}
+
+.form-header .icon-circle {
+    width: 60px;
+    height: 60px;
+    background: #e8f5e9;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #2e7d32;
+    margin-bottom: 16px;
+}
+
+.form-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* ===== ALERTS ===== */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+}
+
+.alert-error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.alert-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+/* ===== OTP BOXES ===== */
+.otp-box {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.otp-input {
+    width: 52px;
+    height: 58px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1b5e20;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fafafa;
+    transition: all 0.2s ease;
+    caret-color: #2e7d32;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: #2e7d32;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+    transform: translateY(-2px);
+}
+
+/* ===== VERIFY BUTTON ===== */
+.btn-verify {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    border: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(46,125,50,0.3);
+}
+
+.btn-verify:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46,125,50,0.4);
+}
+
+.btn-verify:active {
+    transform: translateY(0);
+}
+
+/* ===== RESEND SECTION ===== */
+.resend-section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+#timer {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.btn-resend {
+    padding: 10px 24px;
+    background: transparent;
+    border: 1.5px solid #2e7d32;
+    color: #2e7d32;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-resend:hover:not(:disabled) {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-resend:disabled {
+    border-color: #ccc;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .otp-page {
+        flex-direction: column;
+    }
+
+    .otp-brand {
+        padding: 50px 30px 40px;
+        min-height: auto;
+    }
+
+    .back-btn {
+        top: 15px;
+        left: 15px;
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    .brand-content h1 {
+        font-size: 32px;
+    }
+
+    .otp-form-section {
+        padding: 30px 20px;
+    }
+
+    .form-card {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 576px) {
+    .brand-content h1 {
+        font-size: 26px;
+    }
+
+    .brand-logo {
+        font-size: 22px;
+        margin-bottom: 25px;
+    }
+
+    .brand-tagline {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .brand-icon-big {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+    }
+
+    .form-card {
+        padding: 25px 20px;
+        border-radius: 12px;
+    }
+
+    .form-header h2 {
+        font-size: 22px;
+    }
+
+    .otp-input {
+        width: 44px;
+        height: 50px;
+        font-size: 20px;
+        border-radius: 10px;
+    }
+
+    .otp-box {
+        gap: 8px;
+    }
+}
+

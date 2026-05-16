@@ -1,0 +1,230 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+}
+
+/* ================= HEADER ================= */
+.terms-header {
+    background: linear-gradient(135deg, #2e7d32 0%, #4caf50 60%, #66bb6a 100%);
+    color: white;
+    padding: 50px 20px 40px;
+    position: relative;
+    text-align: center;
+}
+
+.header-content h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.header-content h1 i {
+    margin-right: 12px;
+}
+
+.header-content p {
+    margin: 12px 0 0;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* ================= HOME BUTTON ================= */
+.home-btn {
+    position: absolute;
+    left: 25px;
+    top: 25px;
+    background: white;
+    color: #2e7d32;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 48px;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.home-btn:hover {
+    background: #e8f5e9;
+    transform: scale(1.1);
+}
+
+/* ================= CONTENT CONTAINER ================= */
+.terms-container {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.terms-box {
+    background: white;
+    padding: 50px 55px;
+    max-width: 1100px;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+}
+
+/* ================= INTRO ================= */
+.intro-text {
+    background: #f1f8e9;
+    border-left: 5px solid #4caf50;
+    padding: 22px 28px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 35px;
+}
+
+.intro-text p {
+    margin: 0;
+    line-height: 1.7;
+    color: #444;
+    font-size: 15px;
+}
+
+/* ================= TERMS SECTIONS ================= */
+.terms-section {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.terms-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.terms-section h2 {
+    margin: 0 0 18px 0;
+    color: #2e7d32;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    color: white;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.terms-section h3 {
+    margin: 18px 0 10px;
+    color: #555;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.terms-section p {
+    line-height: 1.8;
+    color: #555;
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.terms-section ul {
+    margin: 10px 0 12px 0;
+    padding-left: 22px;
+    line-height: 1.9;
+    color: #555;
+    font-size: 15px;
+}
+
+.terms-section ul li {
+    margin-bottom: 6px;
+}
+
+.terms-section ul li strong {
+    color: #333;
+}
+
+/* ================= CONTACT BOX ================= */
+.terms-contact {
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    color: white;
+    padding: 30px 35px;
+    border-radius: 12px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.terms-contact h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.terms-contact h3 i {
+    margin-right: 8px;
+}
+
+.terms-contact p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.95;
+    line-height: 1.6;
+}
+
+.terms-contact a {
+    color: #c8e6c9;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.terms-contact a:hover {
+    color: white;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .terms-header {
+        padding: 40px 15px 30px;
+    }
+
+    .header-content h1 {
+        font-size: 24px;
+    }
+
+    .home-btn {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        font-size: 16px;
+        left: 15px;
+        top: 15px;
+    }
+
+    .terms-box {
+        padding: 30px 22px;
+    }
+
+    .terms-section h2 {
+        font-size: 18px;
+    }
+
+    .section-num {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .terms-section p,
+    .terms-section ul {
+        font-size: 14px;
+    }
+}
+

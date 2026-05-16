@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Farmer — Krishi Mart</title>
+<link rel="stylesheet" href="{% static 'css/become_farmer.css' %}">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="{% url 'user_home' %}" class="brand">
+    <span class="brand-icon">🌾</span>
+    <span class="brand-text">Krishi Mart</span>
+  </a>
+  <a href="{% url 'user_home' %}" class="home-pill">🏠 Home</a>
+</div>
+
+<!-- HERO STRIP -->
+<div class="hero-strip">
+  <div class="hero-inner">
+    <h1>Become a Farmer</h1>
+    <p>Join our trusted network of local farmers. Sell your produce to our shopkeeper at market price.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+
+  <!-- INSTRUCTIONS NOTICE -->
+  <div class="notice-box">
+    <div class="notice-header">
+      <span class="notice-icon">📋</span>
+      <span>Important Instructions — Please read before applying</span>
+    </div>
+    <div class="notice-body">
+      <div class="rule">
+        <span class="rule-num">1</span>
+        <div class="rule-text">
+          <strong>Accuracy & Legal Warning</strong>
+          <span>Please provide accurate information. If you are found not to be a farmer, strict action will be taken against your account.</span>
+          <em>कृपया अचूक माहिती द्या. तुम्ही शेतकरी नसल्याचे आढळल्यास, तुमच्या अकाउंटवर योग्य ती कायदेशीर कारवाई केली जाईल.</em>
+        </div>
+      </div>
+      <div class="rule">
+        <span class="rule-num">2</span>
+        <div class="rule-text">
+          <strong>Verification Process</strong>
+          <span>By submitting this form, you agree to a physical farm visit by our representative for verification.</span>
+          <em>हा फॉर्म सबमिट करून, तुम्ही आमच्या प्रतिनिधीद्वारे प्रत्यक्ष शेतीची पाहणी आणि पडताळणी करण्यासाठी तुमची संमती देत आहात.</em>
+        </div>
+      </div>
+      <div class="rule">
+        <span class="rule-num">3</span>
+        <div class="rule-text">
+          <strong>Role Change Notification</strong>
+          <span>Once approved, your 'Become a Farmer' button will change to a 'Farmer Dashboard' where you can manage your products.</span>
+          <em>मंजुरी मिळाल्यानंतर, तुमचे 'Become a Farmer' बटण 'Farmer Dashboard' मध्ये बदलेल, जिथून तुम्ही तुमची उत्पादने व्यवस्थापित करू शकता.</em>
+        </div>
+      </div>
+      <div class="rule">
+        <span class="rule-num">4</span>
+        <div class="rule-text">
+          <strong>Eligibility Clause</strong>
+          <span>Becoming a farmer allows you to sell products to the shopkeeper while still enjoying all customer features.</span>
+          <em>शेतकरी बनल्यानंतर तुम्ही तुमची उत्पादने दुकानदाराला विकू शकाल आणि ग्राहकाच्या सर्व सुविधांचा लाभही घेऊ शकाल.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="form-wrap">
+    <form method="POST" action="{% url 'become_farmer' %}" enctype="multipart/form-data" id="farmerForm">
+      {% csrf_token %}
+
+      <div class="section-title">Personal Details</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Full Name <span class="star">*</span></label>
+          <input type="text" name="full_name" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label>Phone Number <span class="star">*</span></label>
+          <input type="tel" name="phone" placeholder="e.g. +91 98765 43210" required>
+        </div>
+      </div>
+
+      <div class="section-title">Farm Details</div>
+      <div class="field">
+        <label>Farm Name <span class="star">*</span></label>
+        <input type="text" name="farm_name" placeholder="e.g. Green Valley Farm" required>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Total Area <span class="star">*</span></label>
+          <input type="text" name="total_area" placeholder="e.g. 5 acres" required>
+        </div>
+        <div class="field">
+          <label>Crop Cycle <span class="optional">(optional)</span></label>
+          <input type="text" name="crop_cycle" placeholder="e.g. Wheat, Rice, Vegetables">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Farm Address <span class="star">*</span></label>
+        <textarea name="farm_location" rows="2" placeholder="Full address of your farm" required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Agriculture Method <span class="optional">(optional)</span></label>
+        <select name="agriculture_method">
+          <option value="">Select Method</option>
+          <option value="Organic">Organic Farming</option>
+          <option value="Natural">Natural Farming</option>
+          <option value="Traditional">Traditional Farming</option>
+          <option value="Mixed">Mixed Farming</option>
+          <option value="Hydroponic">Hydroponic</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Your Story <span class="optional">(optional)</span></label>
+        <textarea name="bio" rows="3" placeholder="Write about your farming methods and which crops you cultivate. Tell us about your farm's history, your experience, and what makes your produce special..."></textarea>
+        <small class="hint">This helps customers know more about you and your farming practices.</small>
+      </div>
+
+      <div class="section-title">Photos</div>
+      <div class="photo-row">
+        <div class="photo-box">
+          <label>Your Photo <span class="star">*</span></label>
+          <small class="photo-hint">Square 1:1 photo recommended. Face centered.</small>
+          <div class="upload-area" onclick="document.getElementById('profilePic').click()">
+            <input type="file" id="profilePic" name="profile_image" accept="image/*" required onchange="showPreview(this, 'profilePreview')">
+            <div class="upload-preview square-preview" id="profilePreview">
+              <span class="upload-icon">👤</span>
+              <span class="upload-label">Tap to upload photo</span>
+            </div>
+          </div>
+        </div>
+        <div class="photo-box">
+          <label>Farm Photo <span class="optional">(optional)</span></label>
+          <small class="photo-hint">Landscape photo recommended.</small>
+          <div class="upload-area" onclick="document.getElementById('farmPic').click()">
+            <input type="file" id="farmPic" name="farm_photo" accept="image/*" onchange="showPreview(this, 'farmPreview')">
+            <div class="upload-preview landscape-preview" id="farmPreview">
+              <span class="upload-icon">🌾</span>
+              <span class="upload-label">Tap to upload farm photo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agree-box">
+        <label class="agree-label">
+          <input type="checkbox" id="agreeCheck" required>
+          <span class="agree-check"></span>
+          <span class="agree-text">I have read and understood all the instructions above and agree to the terms.</span>
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <span>🚀 Submit Request</span>
+      </button>
+
+    </form>
+  </div>
+
+</div>
+
+<script>
+function showPreview(input, previewId) {
+  var preview = document.getElementById(previewId);
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      preview.innerHTML = '<img src="' + e.target.result + '">';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+
+</body>
+</html>
+

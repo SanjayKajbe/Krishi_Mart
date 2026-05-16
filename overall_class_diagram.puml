@@ -1,0 +1,213 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide empty members
+left to right direction
+
+package "1. User Management" {
+  class CustomUser {
+    + username : str
+    + email : str
+    + first_name : str
+    + last_name : str
+    + password : str
+    + role : CharField {ADMIN, FARMER, CUSTOMER}
+    + otp : CharField
+    + is_verified : BooleanField
+    + otp_created_at : DateTimeField
+    + phone : CharField
+    + address : TextField
+    + profile_picture : ImageField
+  }
+
+  class CustomUserRegisterForm {
+    + email : EmailField
+    + first_name : CharField
+    + last_name : CharField
+  }
+
+  class CustomerProfileForm {
+    + address : Textarea
+  }
+}
+
+package "2. Farmer Request & Profile" {
+  class FarmerRequest {
+    + full_name : CharField
+    + farm_name : CharField
+    + phone : CharField
+    + farm_location : CharField
+    + status : CharField {PENDING, APPROVED, REJECTED}
+    + created_at : DateTimeField
+  }
+
+  class FarmerProfile {
+    + farm_name : CharField
+    + address : CharField
+    + total_area : CharField
+    + crop_cycle : CharField
+    + agriculture_method : CharField
+    + bio : TextField
+    + farm_photo : ImageField
+    + profile_image : ImageField
+    + is_public : BooleanField
+    + created_at : DateTimeField
+    + updated_at : DateTimeField
+  }
+
+  class FarmerProfileForm {
+    + bio : Textarea
+    + address : Textarea
+  }
+}
+
+package "3. Farmer Product (For Admin)" {
+  class Product {
+    + product_name : CharField
+    + price : DecimalField
+    + available_quantity : IntegerField
+    + units : CharField
+    + image : ImageField
+    + is_approved : BooleanField
+    + admin_quantity : IntegerField
+    + admin_message : TextField
+    + created_at : DateTimeField
+  }
+
+  class Order {
+    + quantity : IntegerField
+    + buyer_name : CharField
+    + total_price : DecimalField
+    + order_date : DateTimeField
+  }
+
+  class Sale {
+    + quantity : IntegerField
+    + total_amount : DecimalField
+    + sale_date : DateField
+  }
+}
+
+package "4. Inventory (Admin Side)" {
+  class Inventory {
+    + quantity : DecimalField
+    + available_quantity : DecimalField
+    + units : CharField
+    + added_at : DateTimeField
+  }
+}
+
+package "5. Platform Product (Customer Side)" {
+  class Category {
+    + name : CharField
+  }
+
+  class ShopProduct {
+    + name : CharField
+    + price : DecimalField
+    + discount_price : DecimalField
+    + unit : CharField {Kg, Gram, Liter, Piece, Dozen, Quintal}
+    + image : ImageField
+    + description : TextField
+    + producer_name : CharField
+    + origin : CharField
+    + farming_method : CharField {Organic, Natural, Regular}
+    + added_by_admin : BooleanField
+    + is_published : BooleanField
+    + created_at : DateTimeField
+    --
+    + discount_percentage() : int
+  }
+
+  class ShopProductForm
+}
+
+package "6. Customer Cart" {
+  class Cart {
+    + quantity : PositiveIntegerField
+    + added_at : DateTimeField
+    --
+    + total_price() : Decimal
+  }
+}
+
+package "7. Customer Order" {
+  class ShopOrder {
+    + name : CharField
+    + email : EmailField
+    + phone : CharField
+    + address : TextField
+    + pincode : CharField
+    + landmark : CharField
+    + latitude : FloatField
+    + longitude : FloatField
+    + payment_method : CharField {COD, ONLINE}
+    + subtotal : DecimalField
+    + delivery_charge : DecimalField
+    + discount_amount : DecimalField
+    + discount_percent : IntegerField
+    + total_amount : DecimalField
+    + status : CharField {PENDING, PLACED, PACKED, SHIPPED, OUT_FOR_DELIVERY, DELIVERED, CANCELLED}
+    + created_at : DateTimeField
+  }
+
+  class ShopOrderItem {
+    + quantity : IntegerField
+    + price : DecimalField
+    --
+    + total_price() : Decimal
+  }
+}
+
+package "8. Communication" {
+  class UserContact {
+    + fullname : CharField
+    + email : EmailField
+    + subject : CharField
+    + message : TextField
+    + message_type : CharField {Feedback, Complaint, Contact}
+    + is_replied : BooleanField
+    + created_at : DateTimeField
+  }
+}
+
+' ========== Relationships ==========
+
+' User to Farmer Request & Profile
+CustomUser "1" -- "0..1" FarmerRequest : submits
+CustomUser "1" -- "0..1" FarmerProfile : has
+
+' User to Farmer Products
+CustomUser "1" -- "0..*" Product : owns
+Product "1" -- "0..*" Order : ordered in
+Product "1" -- "0..*" Sale : sold as
+CustomUser "1" -- "0..*" Sale : records
+
+' Admin Approval Flow: Product -> Inventory -> ShopProduct
+Product "1" -- "0..1" Inventory : approved into
+Inventory "0..1" -- "0..1" ShopProduct : inventory_data
+Inventory "0..1" -- "0..1" ShopProduct : source_inventory
+
+' Platform Catalog
+Category "1" -- "0..*" ShopProduct : groups
+
+' Customer Shopping
+CustomUser "1" -- "0..*" Cart : has
+Cart "*" -- "1" ShopProduct : contains
+
+' Customer Order
+CustomUser "1" -- "0..*" ShopOrder : places
+ShopOrder "1" -- "1..*" ShopOrderItem : contains
+ShopOrderItem "*" -- "1" ShopProduct : for
+
+' Communication
+CustomUser "1" -- "0..*" UserContact : sends
+
+' Form Dependencies
+CustomUserRegisterForm ..> CustomUser : creates
+CustomerProfileForm ..> CustomUser : edits
+FarmerProfileForm ..> FarmerProfile : edits
+ShopProductForm ..> ShopProduct : edits
+
+@enduml

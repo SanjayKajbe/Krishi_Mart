@@ -1,0 +1,216 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+{% if user.is_authenticated %}
+{% include 'users/user_navbar.html' %}
+{% else %}
+{% include 'navbar.html' %}
+{% endif %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="about-hero">
+    <div class="about-hero-bg">
+        <img src="{% static 'images/Farm.JPG' %}" alt="Farm Background">
+    </div>
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-content">
+        <h2>Who We Are</h2>
+        <h1>Bridging Farmers <span class="highlight">With Your Local Shop</span></h1>
+        <p>Krishi Mart connects local farmers with trusted shopkeepers, who then bring fresh, quality farm products to customers. Farmers supply the shopkeeper, and the shopkeeper delivers to your doorstep.</p>
+        <div class="hero-badges">
+            <div class="hero-badge"><i class="fas fa-tractor"></i> Direct from Farms</div>
+            <div class="hero-badge"><i class="fas fa-leaf"></i> 100% Organic</div>
+            <div class="hero-badge"><i class="fas fa-hand-holding-heart"></i> Fair Trade</div>
+        </div>
+        <a href="{% url 'register' %}" class="btn-hero"><i class="fas fa-user-plus"></i> Join as a Farmer</a>
+    </div>
+</section>
+
+<!-- ================= STATS BAR ================= -->
+<section class="stats-bar">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <i class="fas fa-users"></i>
+            <span class="stat-num">5000+</span>
+            <span class="stat-label">Happy Families</span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-tractor"></i>
+            <span class="stat-num">200+</span>
+            <span class="stat-label">Local Farmers</span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-shopping-basket"></i>
+            <span class="stat-num">50+</span>
+            <span class="stat-label">Product Categories</span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="stat-num">25+</span>
+            <span class="stat-label">Cities Covered</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section class="story-section">
+    <div class="section-container">
+        <div class="story-grid">
+            <div class="story-image">
+                <img src="{% static 'images/Vegetables.jpg' %}" alt="Fresh Vegetables">
+            </div>
+            <div class="story-content">
+                <div class="section-label">Our Journey</div>
+                <h2 class="section-title">Our Story</h2>
+                <p>Many farmers struggle to find a reliable buyer for their fresh produce, while local shopkeepers need a steady supply of quality farm goods. At the same time, customers want fresh products but lack trust in the source.</p>
+                <p>Krishi Mart was created to bridge this gap by connecting farmers with trusted local shopkeepers. Farmers supply products to the shopkeeper at fair market prices, and the shopkeeper makes them available to customers through a seamless platform.</p>
+                <div class="story-points">
+                    <div class="story-point"><i class="fas fa-check"></i><span>No middlemen, better profits for farmers</span></div>
+                    <div class="story-point"><i class="fas fa-check"></i><span>Fresh produce delivered within 24 hours</span></div>
+                    <div class="story-point"><i class="fas fa-check"></i><span>Transparent pricing for every transaction</span></div>
+                    <div class="story-point"><i class="fas fa-check"></i><span>Supporting rural agricultural communities</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= WHAT WE DO ================= -->
+<section class="what-we-do">
+    <div class="section-container">
+        <div class="what-header">
+            <div class="section-label">Our Services</div>
+            <h2 class="section-title">What We Do</h2>
+            <p class="section-desc">We provide a comprehensive platform that serves both farmers and buyers with equal dedication and transparency.</p>
+        </div>
+        <div class="what-cards">
+            <div class="what-card">
+                <div class="what-icon green"><i class="fas fa-tractor"></i></div>
+                <h3>For Farmers</h3>
+                <p>Register as a customer, request to become a farmer, get approved by the shopkeeper, and supply your fresh produce at fair market prices.</p>
+            </div>
+            <div class="what-card">
+                <div class="what-icon blue"><i class="fas fa-store"></i></div>
+                <h3>For Shopkeepers</h3>
+                <p>Review farmer requests, approve trusted suppliers, purchase farm products at agreed prices, and sell to customers through your online platform.</p>
+            </div>
+            <div class="what-card">
+                <div class="what-icon orange"><i class="fas fa-shopping-basket"></i></div>
+                <h3>For Customers</h3>
+                <p>Browse fresh farm products listed by your local shopkeeper, add to cart, and get doorstep delivery with Cash on Delivery.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= MISSION ================= -->
+<section class="mission-section">
+    <div class="mission-content">
+        <div class="section-label">Our Purpose</div>
+        <h2 class="section-title">Our Mission</h2>
+        <p class="section-desc">Our mission is to empower farmers by connecting them with trusted local shopkeepers who purchase their produce at fair market prices. We aim to create a sustainable agricultural ecosystem where farmers get reliable buyers, shopkeepers get quality supply, and customers get fresh farm products — all through one transparent platform.</p>
+        <div class="mission-quote"><i class="fas fa-quote-left"></i> Growing together, harvesting success <i class="fas fa-quote-right"></i></div>
+    </div>
+</section>
+
+<!-- ================= VALUES ================= -->
+<section class="values-section">
+    <div class="section-container">
+        <div class="values-header">
+            <div class="section-label">What Drives Us</div>
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-desc">The principles that guide every decision we make at Krishi Mart.</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <i class="fas fa-heart"></i>
+                <h4>Farmer First</h4>
+                <p>Every feature we build prioritizes the wellbeing of our farmer community.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-leaf"></i>
+                <h4>Sustainability</h4>
+                <p>Promoting eco-friendly farming and reducing food miles across the country.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-handshake"></i>
+                <h4>Trust</h4>
+                <p>Building transparent relationships between farmers and consumers.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Innovation</h4>
+                <p>Using technology to solve real problems in the agricultural sector.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how-section">
+    <div class="section-container">
+        <div class="how-header">
+            <div class="section-label">Simple Process</div>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-desc">Getting started with Krishi Mart is easy. Just follow these simple steps.</p>
+        </div>
+        <div class="how-steps">
+            <div class="how-step">
+                <div class="step-num">1</div>
+                <h4>Register</h4>
+                <p>Create your account as a farmer or buyer in just a few clicks.</p>
+            </div>
+            <div class="how-step">
+                <div class="step-num">2</div>
+                <h4>List or Browse</h4>
+                <p>Farmers list products, buyers explore fresh items.</p>
+            </div>
+            <div class="how-step">
+                <div class="step-num">3</div>
+                <h4>Connect</h4>
+                <p>Direct communication between farmer and buyer.</p>
+            </div>
+            <div class="how-step">
+                <div class="step-num">4</div>
+                <h4>Deliver</h4>
+                <p>Fresh products delivered straight to your doorstep.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="about-cta">
+    <div class="section-container">
+        {% if user.is_authenticated %}
+        <h2>Explore Fresh Products Today!</h2>
+        <p>Discover farm-fresh products directly from local farmers near you.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'product_page' %}" class="btn-primary-about"><i class="fas fa-shopping-basket"></i> Browse Products</a>
+            <a href="{% url 'kisan_community' %}" class="btn-secondary-about"><i class="fas fa-users"></i> Meet Our Farmers</a>
+        </div>
+        {% else %}
+        <h2>Join the Krishi Mart Community Today!</h2>
+        <p>Be part of the change. Whether you are a farmer or a buyer, we have got you covered.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'register' %}" class="btn-primary-about"><i class="fas fa-user-plus"></i> Get Started</a>
+            <a href="{% url 'login' %}" class="btn-secondary-about"><i class="fas fa-sign-in-alt"></i> Already a Member? Login</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% include 'footer.html' %}
+
+</body>
+</html>
+

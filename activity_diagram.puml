@@ -1,0 +1,115 @@
+@startuml
+title Krishi Mart Activity Diagram
+
+start
+:Open home page;
+
+if (Choose action?) then (Register)
+  :Submit registration form;
+  :Create CustomUser with role CUSTOMER;
+  :Generate OTP;
+  :Send OTP email;
+  :Store user_id in session;
+  :Open OTP verification page;
+
+  if (OTP expired?) then (Yes)
+    :Show "OTP expired";
+    :Resend OTP;
+    :Update otp and otp_created_at;
+    :Send new OTP email;
+    :Return to verification page;
+  else (No)
+    if (OTP valid?) then (Yes)
+      :Mark user as verified;
+      :Clear OTP;
+      :Redirect to login;
+    else (No)
+      :Show invalid OTP message;
+      :Retry OTP entry;
+    endif
+  endif
+
+elseif (Login)
+  :Submit login form;
+  if (User is ADMIN?) then (Yes)
+    :Login user;
+    :Open admin dashboard;
+  else (No)
+    if (User verified?) then (No)
+      :Show verify email message;
+      :Redirect to OTP verification;
+    else (Yes)
+      :Login user;
+      :Open user home;
+    endif
+  endif
+
+elseif (Become Farmer)
+  :Logged-in customer opens become farmer form;
+  :Submit farmer details;
+  :Create FarmerRequest;
+  :Redirect to user home;
+
+  :Admin opens farmer requests;
+  if (Approve request?) then (Yes)
+    :Change user role to FARMER;
+    :Delete FarmerRequest;
+  else (No)
+    :Delete FarmerRequest;
+  endif
+
+elseif (Farmer Product Flow)
+  :Farmer opens add product form;
+  :Submit product details;
+  :Create Product with is_approved = false;
+  :Return to farmer dashboard;
+
+  :Admin opens pending products;
+  if (Approve product?) then (Yes)
+    :Set admin_quantity and admin_message;
+    :Mark Product as approved;
+    :Create Order;
+    :Create Sale;
+  else (No)
+    :Delete Product;
+  endif
+
+  :Farmer views dashboard and sales history;
+
+else (Shopping)
+  :Customer opens product page;
+  :Load categories and products;
+
+  if (Add to cart?) then (Yes)
+    if (Authenticated?) then (No)
+      :Return login_required response;
+    else (Yes)
+      :Create or update Cart item;
+      :Return to product page/cart;
+    endif
+  endif
+
+  :Open cart page;
+  if (Modify cart?) then (Yes)
+    :Increase, decrease, remove, or clear items;
+  endif
+
+  :Submit checkout form;
+  if (Authenticated?) then (No)
+    :Return login required error;
+  else (Yes)
+    if (Cart empty?) then (Yes)
+      :Return empty cart error;
+    else (No)
+      :Calculate total amount;
+      :Create ShopOrder;
+      :Create ShopOrderItem entries;
+      :Clear cart;
+      :Return success;
+      :Open my orders page;
+    endif
+  endif
+endif
+
+stop
+@enduml

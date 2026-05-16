@@ -1,0 +1,64 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Browse Products & Product Detail - Customer Discovery
+
+start
+
+:Customer navigates to product page;
+
+:Load published products;
+:Load product categories;
+
+:Apply filters;
+if () then (category selected)
+  :Filter by category;
+else (no filter)
+  :Show all products;
+endif
+
+if () then (search query)
+  :Filter by search term;
+else (no search)
+  :Keep current results;
+endif
+
+:Display product grid;
+
+:Check stock status;
+if () then (in stock)
+  :Show available quantity;
+  :Enable add to cart;
+else (out of stock)
+  :Show out of stock;
+endif
+
+:Customer selects product;
+
+:Load product details;
+
+:Check related products;
+:Check product image;
+
+:Display product detail page;
+
+if () then (discount exists)
+  :Show discount price;
+  :Show saved amount;
+  :Show discount percentage;
+else (no discount)
+  :Show regular price;
+endif
+
+:Show stock information;
+
+:Display related products;
+
+:Load cart info;
+:Show cart count and total;
+
+stop
+
+@enduml

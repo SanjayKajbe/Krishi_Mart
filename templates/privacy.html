@@ -1,0 +1,283 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Privacy Policy - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/privacy.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<section class="privacy-header">
+    {% if user.is_authenticated %}
+    <a href="{% url 'user_home' %}" class="home-btn">
+        <i class="fas fa-home"></i>
+    </a>
+    {% else %}
+    <a href="{% url 'home' %}" class="home-btn">
+        <i class="fas fa-home"></i>
+    </a>
+    {% endif %}
+    <div class="header-content">
+        <h1><i class="fas fa-shield-alt"></i> Privacy Policy</h1>
+        <p>Last updated: January 2026</p>
+    </div>
+</section>
+
+<!-- ================= MAIN WRAPPER ================= -->
+<div class="privacy-wrapper">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="privacy-sidebar">
+        <div class="sidebar-card">
+            <h3><i class="fas fa-list-ul"></i> Contents</h3>
+            <ul>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#collect">Information We Collect</a></li>
+                <li><a href="#otp">OTP & Authentication</a></li>
+                <li><a href="#use">How We Use Data</a></li>
+                <li><a href="#farmer">Farmer & B2B Data</a></li>
+                <li><a href="#kisan">Kisan Community</a></li>
+                <li><a href="#orders">Orders & Delivery</a></li>
+                <li><a href="#feedback">Complaints & Feedback</a></li>
+                <li><a href="#sharing">Data Sharing</a></li>
+                <li><a href="#security">Data Security</a></li>
+                <li><a href="#cookies">Cookies</a></li>
+                <li><a href="#rights">Your Rights</a></li>
+                <li><a href="#retention">Data Retention</a></li>
+                <li><a href="#changes">Changes</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="privacy-content">
+
+        <!-- INTRO -->
+        <div class="privacy-intro" id="intro">
+            <p>
+                At <strong>Krishi Mart</strong>, we are deeply committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and safeguard data across our <strong>B2B + B2C agricultural marketplace</strong>. Whether you are a customer shopping for fresh produce, a farmer supplying to our shopkeeper, or a visitor browsing our platform, your privacy matters to us.
+            </p>
+        </div>
+
+        <!-- SECTION 1: INFORMATION WE COLLECT -->
+        <div class="privacy-section" id="collect">
+            <h2><span class="section-icon"><i class="fas fa-database"></i></span> Information We Collect</h2>
+            <p>
+                The type of information we collect depends on how you interact with Krishi Mart. Below is a breakdown by user role:
+            </p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>User Type</th>
+                        <th>Data Collected</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>All Users</strong></td>
+                        <td>Name, email, phone number, password</td>
+                        <td>Account creation, OTP verification, login</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customers</strong></td>
+                        <td>Delivery address, order history, payment method (COD)</td>
+                        <td>Order processing, delivery, tracking</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Farmers</strong></td>
+                        <td>Farm details, address proof, product proposals, pricing</td>
+                        <td>Application review, B2B supply management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kisan Community</strong></td>
+                        <td>Farm photos, bio, crops, farming methods (optional)</td>
+                        <td>Public profile display (only if opted-in)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 2: OTP & AUTHENTICATION -->
+        <div class="privacy-section" id="otp">
+            <h2><span class="section-icon"><i class="fas fa-mobile-alt"></i></span> OTP & Authentication Data</h2>
+            <p>
+                Krishi Mart uses <strong>One-Time Password (OTP)</strong> verification to secure account access:
+            </p>
+            <ul>
+                <li>OTPs are sent to your registered mobile number during login and password reset.</li>
+                <li>Phone numbers are stored securely and used exclusively for authentication and delivery coordination.</li>
+                <li>We do not share your phone number with farmers, other customers, or third-party marketers.</li>
+                <li>OTP codes expire after a short time and are not stored permanently on our servers.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 3: HOW WE USE DATA -->
+        <div class="privacy-section" id="use">
+            <h2><span class="section-icon"><i class="fas fa-cogs"></i></span> How We Use Your Information</h2>
+            <ul>
+                <li><strong>Account Management:</strong> To create, verify, and manage your user account.</li>
+                <li><strong>Order Processing:</strong> To process customer orders, arrange delivery, and handle COD payments.</li>
+                <li><strong>B2B Supply Coordination:</strong> To review farmer proposals, schedule pickups, and manage inventory.</li>
+                <li><strong>Communication:</strong> To send order confirmations, pickup reminders, status updates, and platform notifications.</li>
+                <li><strong>Platform Improvement:</strong> To analyze usage patterns, fix bugs, and enhance user experience.</li>
+                <li><strong>Security:</strong> To detect fraud, prevent unauthorized access, and protect all users.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 4: FARMER & B2B DATA -->
+        <div class="privacy-section" id="farmer">
+            <h2><span class="section-icon"><i class="fas fa-tractor"></i></span> Farmer Data & B2B Supply Information</h2>
+            <p>
+                Farmers who join our supply network provide additional information beyond basic account details:
+            </p>
+            <ul>
+                <li><strong>Application Data:</strong> Farm name, location, land area, crops grown, and identification documents submitted during the "Become a Farmer" process.</li>
+                <li><strong>Product Proposals:</strong> Product names, market-based pricing per unit, available quantities, and unit types submitted through the Farmer Dashboard.</li>
+                <li><strong>Approval Records:</strong> Approved quantities, pickup dates/times, and payment records for B2B transactions.</li>
+            </ul>
+            <div class="highlight-box">
+                <p><i class="fas fa-lock"></i> <strong>Confidentiality:</strong> Farmer pricing and supply data are visible only to authorized Krishi Mart administrators. This information is never disclosed to customers or competing farmers.</p>
+            </div>
+        </div>
+
+        <!-- SECTION 5: KISAN COMMUNITY -->
+        <div class="privacy-section" id="kisan">
+            <h2><span class="section-icon"><i class="fas fa-users"></i></span> Kisan Community Profiles</h2>
+            <p>
+                The Kisan Community feature allows farmers to create optional public profiles:
+            </p>
+            <ul>
+                <li>Profile data includes: farm name, address, farming methods, crop cycle, farm photos, and personal bio.</li>
+                <li>Farmers control whether their profile is <strong>public</strong> (visible to all visitors) or <strong>private</strong> (hidden).</li>
+                <li>Public profiles are displayed for informational and trust-building purposes only — they do not enable direct transactions.</li>
+                <li>Krishi Mart may moderate or remove profiles containing false information or inappropriate content.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 6: ORDERS & DELIVERY -->
+        <div class="privacy-section" id="orders">
+            <h2><span class="section-icon"><i class="fas fa-shopping-bag"></i></span> Order & Delivery Data</h2>
+            <p>
+                When customers place orders, we collect:
+            </p>
+            <ul>
+                <li><strong>Delivery Details:</strong> Recipient name, full address, landmark, and contact phone number.</li>
+                <li><strong>Order Details:</strong> Product selections, quantities, total amount, and order status history.</li>
+                <li><strong>COD Records:</strong> Since Cash on Delivery is our sole payment method, we record delivery confirmation and payment receipt.</li>
+            </ul>
+            <p>
+                Delivery data is shared only with authorized delivery personnel and is not used for any purpose beyond completing your order.
+            </p>
+        </div>
+
+        <!-- SECTION 7: COMPLAINTS & FEEDBACK -->
+        <div class="privacy-section" id="feedback">
+            <h2><span class="section-icon"><i class="fas fa-comment-dots"></i></span> Complaints & Feedback Data</h2>
+            <p>
+                When you submit feedback, complaints, or contact requests:
+            </p>
+            <ul>
+                <li>We collect your name, email, subject, message content, and message type (feedback, complaint, or general contact).</li>
+                <li>This data is used exclusively to review, respond to, and resolve your submission.</li>
+                <li>Resolved complaints are marked and retained for record-keeping and platform improvement.</li>
+                <li>Anonymous feedback is not possible — all submissions require contact information for follow-up.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 8: DATA SHARING -->
+        <div class="privacy-section" id="sharing">
+            <h2><span class="section-icon"><i class="fas fa-share-alt"></i></span> Data Sharing & Third Parties</h2>
+            <p>
+                Krishi Mart does <strong>not sell, rent, or trade</strong> your personal information. We only share data in the following limited circumstances:
+            </p>
+            <ul>
+                <li><strong>Delivery Partners:</strong> Delivery name, address, and phone number are shared with logistics personnel solely for order fulfillment.</li>
+                <li><strong>Legal Compliance:</strong> We may disclose data when required by law, court order, or to protect our legal rights.</li>
+                <li><strong>Platform Protection:</strong> We may share information with authorities to prevent fraud, security threats, or abuse.</li>
+            </ul>
+            <div class="highlight-box">
+                <p><i class="fas fa-handshake"></i> <strong>No Marketing Sharing:</strong> We do not share your contact details with third-party advertisers or marketing agencies.</p>
+            </div>
+        </div>
+
+        <!-- SECTION 9: SECURITY -->
+        <div class="privacy-section" id="security">
+            <h2><span class="section-icon"><i class="fas fa-lock"></i></span> Data Security</h2>
+            <p>
+                We implement multiple layers of security to protect your data:
+            </p>
+            <ul>
+                <li>Passwords are stored using secure hashing algorithms.</li>
+                <li>OTP verification prevents unauthorized account access.</li>
+                <li>Admin access to sensitive farmer and order data is restricted and logged.</li>
+                <li>Regular security audits are conducted to identify and address vulnerabilities.</li>
+            </ul>
+            <p>
+                While we take every reasonable precaution, no internet-based platform can guarantee absolute security. Users are encouraged to use strong passwords and keep their login credentials confidential.
+            </p>
+        </div>
+
+        <!-- SECTION 10: COOKIES -->
+        <div class="privacy-section" id="cookies">
+            <h2><span class="section-icon"><i class="fas fa-cookie-bite"></i></span> Cookies & Tracking</h2>
+            <p>
+                Krishi Mart uses essential cookies to maintain session state and enable core platform features. We do not use third-party tracking cookies for advertising or profiling. You may disable cookies in your browser settings, but some features (such as login sessions) may not function correctly.
+            </p>
+        </div>
+
+        <!-- SECTION 11: YOUR RIGHTS -->
+        <div class="privacy-section" id="rights">
+            <h2><span class="section-icon"><i class="fas fa-user-shield"></i></span> Your Rights</h2>
+            <p>As a Krishi Mart user, you have the right to:</p>
+            <ul>
+                <li><strong>Access:</strong> View the personal information we hold about you through your Profile Dashboard.</li>
+                <li><strong>Update:</strong> Edit your profile details, address, and contact information at any time.</li>
+                <li><strong>Delete:</strong> Request account deletion, which will remove your personal data from active systems (subject to legal retention requirements).</li>
+                <li><strong>Opt-Out:</strong> Control whether your Kisan Community profile is public or private.</li>
+                <li><strong>Complaint:</strong> Raise concerns about data handling through our Contact page.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 12: RETENTION -->
+        <div class="privacy-section" id="retention">
+            <h2><span class="section-icon"><i class="fas fa-clock"></i></span> Data Retention</h2>
+            <ul>
+                <li><strong>Active Accounts:</strong> Personal data is retained as long as your account remains active.</li>
+                <li><strong>Order Records:</strong> Order and delivery data is retained for a minimum of 2 years for tax, accounting, and dispute resolution purposes.</li>
+                <li><strong>Deleted Accounts:</strong> Upon account deletion, personal identifiers are removed within 30 days. Anonymized order data may be retained for analytics.</li>
+                <li><strong>Complaints:</strong> Feedback and complaint records are retained for 1 year after resolution.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 13: CHANGES -->
+        <div class="privacy-section" id="changes">
+            <h2><span class="section-icon"><i class="fas fa-sync-alt"></i></span> Changes to This Policy</h2>
+            <p>
+                Krishi Mart may update this Privacy Policy from time to time to reflect changes in our practices, technology, or legal requirements. We will notify users of significant changes through platform notifications. Continued use of the platform after updates constitutes acceptance of the revised policy.
+            </p>
+        </div>
+
+        <!-- CONTACT CTA -->
+        <div class="privacy-contact">
+            <h3><i class="fas fa-envelope-open-text"></i> Questions About Your Privacy?</h3>
+            <p>
+                If you have any questions about this Privacy Policy or how we handle your data, please reach out through our
+                {% if user.is_authenticated %}<a href="{% url 'user_contact' %}">Contact Page</a>{% else %}<a href="{% url 'contact' %}">Contact Page</a>{% endif %}
+                or email us at <strong>support@krishimart.com</strong>.
+            </p>
+        </div>
+
+    </main>
+</div>
+
+<!-- ================= FOOTER ================= -->
+{% include 'footer.html' %}
+
+</body>
+</html>
+

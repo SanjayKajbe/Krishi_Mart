@@ -1,0 +1,487 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Home</title>
+    <link rel="stylesheet" href="{% static 'css/user_home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+{% include 'users/user_navbar.html' %}
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="success-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+
+    <!-- Background Image -->
+    <div class="hero-bg">
+        <img src="{% static 'images/Farm.JPG' %}" alt="Organic Farm">
+    </div>
+
+    <!-- Dark Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+
+        <!-- Organic Badge -->
+        <div class="organic-badge">
+            <span class="badge-icon">🌿</span>
+            <span class="badge-text">100% Certified Organic</span>
+        </div>
+
+        <h1>Fresh From Farm <br><span class="highlight">To Your Home</span></h1>
+
+        <p class="hero-tagline">
+            Directly sourced from local farmers. No chemicals, no preservatives — 
+            just pure, natural goodness delivered to your doorstep.
+        </p>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+            <div class="trust-item">
+                <span class="trust-icon">🚜</span>
+                <span>Direct from Farmers</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">🍃</span>
+                <span>Chemical-Free</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">⚡</span>
+                <span>Same Day Delivery</span>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="hero-buttons">
+            <a href="/products/" class="btn-primary">
+                <i class="fas fa-shopping-basket"></i> Shop Now
+            </a>
+            <a href="#categories" class="btn-secondary">
+                <i class="fas fa-th-large"></i> Explore Categories
+            </a>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="hero-promo">
+            <span class="promo-icon">🎁</span>
+            <span>Get <strong>20% OFF</strong> on your first organic order | Use code: <strong>ORGANIC20</strong></span>
+        </div>
+
+    </div>
+
+    <!-- Right Side Floating Card -->
+    <div class="hero-float-card">
+        <div class="float-item">
+            <span class="float-num">5000+</span>
+            <span class="float-label">Happy Families</span>
+        </div>
+        <div class="float-item">
+            <span class="float-num">200+</span>
+            <span class="float-label">Local Farmers</span>
+        </div>
+        <div class="float-item">
+            <span class="float-num">100%</span>
+            <span class="float-label">Organic Produce</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= FEATURES MARQUEE ================= -->
+<section class="features-marquee">
+    <div class="marquee-track">
+        <div class="feature-item">
+            <i class="fas fa-truck"></i>
+            <span>Free Home Delivery</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-leaf"></i>
+            <span>100% Organic</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-tags"></i>
+            <span>Best Market Prices</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-undo-alt"></i>
+            <span>Easy Returns</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Payment</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-award"></i>
+            <span>Premium Quality</span>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="feature-item">
+            <i class="fas fa-truck"></i>
+            <span>Free Home Delivery</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-leaf"></i>
+            <span>100% Organic</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-tags"></i>
+            <span>Best Market Prices</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-undo-alt"></i>
+            <span>Easy Returns</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Payment</span>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-award"></i>
+            <span>Premium Quality</span>
+        </div>
+    </div>
+</section>
+
+{% load static %}
+
+<!-- ================= FEATURED CATEGORIES SECTION ================= -->
+<section class="featured-categories-section" id="categories">
+
+    <div class="categories-container">
+
+        <h2 class="section-heading">Featured Categories</h2>
+
+        <div class="categories-grid">
+
+            <!-- CATEGORY 1: Fresh Fruits -->
+            <a href="/products/?category=1" class="category-item">
+                <div class="category-card pastel-peach">
+                    <div class="category-image-box">
+                        <img class="category-photo" src="{% static 'images/Fruits.jpg' %}" alt="Fresh Fruits">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Fresh Fruits</h3>
+                        <span class="category-cta">Shop Fruits</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- CATEGORY 2: Organic Vegetables -->
+            <a href="/products/?category=2" class="category-item">
+                <div class="category-card pastel-sage">
+                    <div class="category-image-box">
+                        <img class="category-photo" src="{% static 'images/Vegetables.jpg' %}" alt="Organic Vegetables">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Organic Vegetables</h3>
+                        <span class="category-cta">Shop Vegetables</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- CATEGORY 3: Dairy Products -->
+            <a href="/products/?category=3" class="category-item">
+                <div class="category-card pastel-cream">
+                    <div class="category-image-box">
+                        <img class="category-photo" src="{% static 'images/Dairy_Product.jpg' %}" alt="Dairy Products">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Dairy Products</h3>
+                        <span class="category-cta">Shop Dairy</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- CATEGORY 4: Staples -->
+            <a href="/products/?category=4" class="category-item">
+                <div class="category-card pastel-sand">
+                    <div class="category-image-box">
+                        <img class="category-photo" src="{% static 'images/Staples.jpg' %}" alt="Staples">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Staples</h3>
+                        <span class="category-cta">Shop Staples</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- CATEGORY 5: Dry Fruits -->
+            <a href="/products/?category=5" class="category-item">
+                <div class="category-card pastel-rose">
+                    <div class="category-image-box">
+                        <img class="category-photo" src="{% static 'images/mixed-dry-fruits.jpg' %}" alt="Dry Fruits">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Dry Fruits</h3>
+                        <span class="category-cta">Shop Dry Fruits</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- CATEGORY 6: Puja Essentials -->
+            <a href="/products/?category=6" class="category-item">
+                <div class="category-card pastel-mint">
+                    <div class="category-image-box">
+                        <img class="category-photo" src="{% static 'images/Pooja_Flowers.jpg' %}" alt="Puja Essentials">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Puja Essentials</h3>
+                        <span class="category-cta">Shop Puja Items</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BEST SELLERS SECTION ================= -->
+<section class="product-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge badge-fire">🔥 Best Sellers</span>
+            <h2 class="section-title">Most Popular Picks</h2>
+        </div>
+        <div class="product-grid">
+            {% for product in best_sellers %}
+            <div class="product-card">
+                <a href="{% url 'product_detail' product.id %}" class="product-link">
+                    <div class="product-img">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                        {% endif %}
+                        {% if product.discount_price %}
+                        <span class="discount">{{ product.discount_percentage }}% OFF</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <div class="price">
+                            {% if product.discount_price %}
+                                <span class="old-price">₹{{ product.price }}</span>
+                                <span class="new-price">₹{{ product.discount_price }} /{{ product.unit }}</span>
+                            {% else %}
+                                <span class="new-price">₹{{ product.price }} /{{ product.unit }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <p class="empty-msg">No best sellers yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= HIGH DISCOUNTS SECTION ================= -->
+<section class="product-section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge badge-discount">🏷️ High Discounts</span>
+            <h2 class="section-title">Top Deals For You</h2>
+        </div>
+        <div class="product-grid">
+            {% for product in high_discounts %}
+            <div class="product-card">
+                <a href="{% url 'product_detail' product.id %}" class="product-link">
+                    <div class="product-img">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                        {% endif %}
+                        <span class="discount discount-large">{{ product.discount_percentage }}% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <div class="price">
+                            <span class="old-price">₹{{ product.price }}</span>
+                            <span class="new-price">₹{{ product.discount_price }} /{{ product.unit }}</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <p class="empty-msg">No discounted products available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= NEW ARRIVALS SECTION ================= -->
+<section class="product-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge badge-new">✨ New Arrivals</span>
+            <h2 class="section-title">Fresh On The Shelf</h2>
+        </div>
+        <div class="product-grid">
+            {% for product in new_products %}
+            <div class="product-card">
+                <a href="{% url 'product_detail' product.id %}" class="product-link">
+                    <div class="product-img">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                        {% endif %}
+                        {% if product.discount_price %}
+                        <span class="discount">{{ product.discount_percentage }}% OFF</span>
+                        {% endif %}
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <div class="price">
+                            {% if product.discount_price %}
+                                <span class="old-price">₹{{ product.price }}</span>
+                                <span class="new-price">₹{{ product.discount_price }} /{{ product.unit }}</span>
+                            {% else %}
+                                <span class="new-price">₹{{ product.price }} /{{ product.unit }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <p class="empty-msg">No new products yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= WHY SHOP ================= -->
+<section class="why-shop">
+    <div class="why-container">
+        <h2 class="why-heading">Why Shop From Krishi Mart?</h2>
+        <p class="why-subtitle">We bring the farm to your doorstep with trust and quality</p>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <div class="why-icon-box icon-green">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Fresh From Farms</h3>
+                <p>Directly sourced from local farmers within 24 hours of harvest</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon-box icon-orange">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h3>Best Market Prices</h3>
+                <p>No middlemen means better prices for you and fair pay for farmers</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon-box icon-blue">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>Same-day delivery for orders placed before 2 PM in your city</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon-box icon-purple">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure Payment</h3>
+                <p>100% secure checkout with multiple payment options available</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon-box icon-red">
+                    <i class="fas fa-undo-alt"></i>
+                </div>
+                <h3>Easy Returns</h3>
+                <p>Not satisfied? Hassle-free returns within 7 days of delivery</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon-box icon-teal">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Our team is always ready to help you with any queries</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= KISAN COMMUNITY SECTION ================= -->
+<section class="farmers">
+    <h2>Kisan Community</h2>
+    <p class="farmers-subtitle">Meet the real heroes behind your food</p>
+    <div class="farmer-grid">
+        {% for farmer in community_farmers %}
+        <div class="farmer-card">
+            <div class="farmer-img">
+                {% if farmer.profile_image %}
+                    <img src="{{ farmer.profile_image.url }}" alt="{{ farmer.farm_name }}">
+                {% elif farmer.user.profile_picture %}
+                    <img src="{{ farmer.user.profile_picture.url }}" alt="{{ farmer.farm_name }}">
+                {% else %}
+                    <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                {% endif %}
+            </div>
+            <h3>{{ farmer.farm_name }}</h3>
+            <p class="farmer-crops"><i class="fas fa-seedling"></i> {{ farmer.crop_cycle|truncatewords:5 }}</p>
+            <a href="{% url 'kisan_community' %}" class="view-details-btn">View Full Details</a>
+        </div>
+        {% empty %}
+        <div class="farmer-card placeholder">
+            <div class="farmer-img"><img src="{% static 'images/no-image.png' %}" alt="Farmer"></div>
+            <h3>Coming Soon</h3>
+            <p>Our farmer community is growing. Stay tuned!</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% if community_farmers %}
+    <div class="community-cta">
+        <a href="{% url 'kisan_community' %}" class="btn-community">Explore All Farmers <i class="fas fa-arrow-right"></i></a>
+    </div>
+    {% endif %}
+</section>
+
+{% include 'footer.html' %}
+
+<button id="topBtn" title="Go to top">↑</button>
+
+<script>
+let topBtn = document.getElementById("topBtn");
+window.onscroll = function(){
+    if(document.body.scrollTop > 200 || document.documentElement.scrollTop > 200){
+        topBtn.style.display = "block";
+    }else{
+        topBtn.style.display = "none";
+    }
+};
+topBtn.onclick = function(){
+    window.scrollTo({ top:0, behavior:"smooth" });
+};
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Krishi Mart</title>
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="register-page">
+    <!-- Left Side - Branding -->
+    <div class="register-brand">
+        <a href="{% url 'home' %}" class="back-home">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+        <div class="brand-content">
+            <div class="brand-logo">
+                <i class="fas fa-leaf"></i>
+                <span>Krishi Mart</span>
+            </div>
+            <h1>Join Our<br><span class="highlight">Farmer Community</span></h1>
+            <p class="brand-tagline">Connect directly with local farmers, buy fresh produce, and support sustainable agriculture.</p>
+
+            <div class="brand-features">
+                <div class="brand-feature-item">
+                    <i class="fas fa-seedling"></i>
+                    <span>Fresh From Farms</span>
+                </div>
+                <div class="brand-feature-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>Support Local Farmers</span>
+                </div>
+                <div class="brand-feature-item">
+                    <i class="fas fa-truck-fast"></i>
+                    <span>Fast Door Delivery</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side - Form -->
+    <div class="register-form-section">
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Create Account</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <i class="fas fa-info-circle"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_first_name">
+                            <i class="fas fa-user"></i> First Name
+                        </label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                            <div class="field-error">{{ form.first_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_last_name">
+                            <i class="fas fa-user"></i> Last Name
+                        </label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                            <div class="field-error">{{ form.last_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_username">
+                        <i class="fas fa-id-card"></i> Username
+                    </label>
+                    {{ form.username }}
+                    <div id="username-feedback" class="field-feedback"></div>
+                    {% if form.username.errors %}
+                        <div class="field-error">{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_email">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    {{ form.email }}
+                    <div id="email-feedback" class="field-feedback"></div>
+                    {% if form.email.errors %}
+                        <div class="field-error">{{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_password1">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="password-wrap">
+                        {{ form.password1 }}
+                        <button type="button" class="toggle-pwd" onclick="togglePassword('id_password1', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    {% if form.password1.errors %}
+                        <div class="field-error">{{ form.password1.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_password2">
+                        <i class="fas fa-lock"></i> Confirm Password
+                    </label>
+                    <div class="password-wrap">
+                        {{ form.password2 }}
+                        <button type="button" class="toggle-pwd" onclick="togglePassword('id_password2', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    {% if form.password2.errors %}
+                        <div class="field-error">{{ form.password2.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <div class="form-footer">
+                <p>Already have an account? <a href="{% url 'login' %}">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== PASSWORD TOGGLE =====
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+
+// ===== USERNAME SUGGESTION =====
+const firstNameInput = document.getElementById('id_first_name');
+const lastNameInput = document.getElementById('id_last_name');
+const usernameInput = document.getElementById('id_username');
+const usernameFeedback = document.getElementById('username-feedback');
+const emailInput = document.getElementById('id_email');
+const emailFeedback = document.getElementById('email-feedback');
+
+let usernameEdited = false;
+
+function suggestUsername() {
+    if (usernameEdited) return;
+    const first = firstNameInput.value.trim().toLowerCase();
+    const last = lastNameInput.value.trim().toLowerCase();
+    if (first && last) {
+        const suggestion = first + '_' + last;
+        usernameInput.value = suggestion;
+        checkAvailability('username', suggestion);
+    } else if (first) {
+        usernameInput.value = first;
+        checkAvailability('username', first);
+    }
+}
+
+firstNameInput.addEventListener('blur', suggestUsername);
+lastNameInput.addEventListener('blur', suggestUsername);
+
+usernameInput.addEventListener('input', function() {
+    usernameEdited = true;
+    const val = this.value.trim();
+    if (val.length >= 3) {
+        checkAvailability('username', val);
+    } else {
+        usernameFeedback.textContent = '';
+        usernameFeedback.className = 'field-feedback';
+    }
+});
+
+emailInput.addEventListener('blur', function() {
+    const val = this.value.trim();
+    if (val.length > 5 && val.includes('@')) {
+        checkAvailability('email', val);
+    } else {
+        emailFeedback.textContent = '';
+        emailFeedback.className = 'field-feedback';
+    }
+});
+
+let checkTimeout;
+function checkAvailability(type, value) {
+    clearTimeout(checkTimeout);
+    const feedback = type === 'username' ? usernameFeedback : emailFeedback;
+    feedback.textContent = 'Checking...';
+    feedback.className = 'field-feedback checking';
+
+    checkTimeout = setTimeout(() => {
+        const url = type === 'username'
+            ? '{% url "check_username" %}?username=' + encodeURIComponent(value)
+            : '{% url "check_email" %}?email=' + encodeURIComponent(value);
+
+        fetch(url)
+            .then(r => r.json())
+            .then(data => {
+                feedback.textContent = data.message;
+                if (data.available) {
+                    feedback.className = 'field-feedback success';
+                } else {
+                    feedback.className = 'field-feedback error';
+                }
+            })
+            .catch(() => {
+                feedback.textContent = '';
+                feedback.className = 'field-feedback';
+            });
+    }, 400);
+}
+</script>
+
+</body>
+</html>
+

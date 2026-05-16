@@ -1,0 +1,58 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Contact / Complaint & Admin Reply - Support System
+
+start
+
+:User navigates to Contact page;
+
+:Check authentication;
+if () then (authenticated)
+  :Display contact form;
+
+  :User fills details;
+  :Select message type;
+
+  :Submit contact form;
+
+  if () then (valid)
+    :Create UserContact record;
+    :Set is_replied = False;
+    :Show submission success;
+
+    :Admin navigates to dashboard;
+    :Load unreplied messages;
+
+    if () then (messages exist)
+      :Display feedback inbox;
+
+      :Select message to reply;
+
+      :Read message details;
+      :Compose reply;
+
+      :Send reply email;
+
+      :Set is_replied = True;
+      :Show reply success;
+
+      :Move to feedback history;
+
+    else (empty)
+      :Show no pending messages;
+    endif
+
+  else (invalid)
+    :Show validation errors;
+  endif
+
+else (guest)
+  :Request user login;
+endif
+
+stop
+
+@enduml

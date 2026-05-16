@@ -1,0 +1,69 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Add to Cart & Cart Management - Essential E-commerce Flow
+
+start
+
+:User clicks Add to Cart;
+
+:Check authentication;
+if () then (authenticated)
+  :Retrieve product;
+  :Check available stock;
+
+  if () then (available)
+    :Get requested quantity;
+
+    if () then (valid qty)
+      :Get or create cart item;
+
+      if () then (existing)
+        :Calculate combined quantity;
+
+        if () then (within stock)
+          :Update quantity;
+        else (exceeds)
+          :Show limit exceeded error;
+        endif
+
+      else (new)
+        :Set item quantity;
+      endif
+
+      :Save cart item;
+
+    else (invalid)
+      :Show quantity error;
+    endif
+
+  else (unavailable)
+    :Show out of stock error;
+  endif
+
+  :User visits Cart page;
+  :Load cart items;
+  :Calculate cart total;
+
+  if () then (modify)
+    if () then (update qty)
+      :Adjust item quantity;
+      :Save changes;
+    else (remove)
+      :Delete item from cart;
+    endif
+  else (clear)
+    :Empty entire cart;
+  endif
+
+  :Display updated cart;
+
+else (guest)
+  :Request user login;
+endif
+
+stop
+
+@enduml

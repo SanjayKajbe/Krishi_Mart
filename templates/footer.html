@@ -1,0 +1,93 @@
+{% load static %}
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <!-- COLUMN 1: BRAND -->
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <img src="{% static 'images/logo.png' %}" alt="Krishi Mart">
+                <span>Krishi Mart</span>
+            </div>
+            <p class="footer-desc">
+                Connecting farmers directly with buyers. Fresh, organic, and fair — from farm to your doorstep.
+            </p>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <!-- COLUMN 2: QUICK LINKS -->
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'user_home' %}"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="{% url 'product_page' %}"><i class="fas fa-shopping-basket"></i> Shop</a></li>
+                    <li><a href="{% url 'user_about' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="{% url 'user_contact' %}"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    <li><a href="{% url 'kisan_community' %}"><i class="fas fa-users"></i> Kisan Community</a></li>
+                {% else %}
+                    <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    <li><a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> Register</a></li>
+                    <li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <!-- COLUMN 3: LEGAL -->
+        <div class="footer-links">
+            <h4>Legal</h4>
+            <ul>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'user_terms' %}"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+                    <li><a href="{% url 'user_privacy' %}"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                {% else %}
+                    <li><a href="{% url 'terms' %}"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+                    <li><a href="{% url 'privacy' %}"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                {% endif %}
+                <li><a href="#"><i class="fas fa-undo-alt"></i> Return Policy</a></li>
+                <li><a href="#"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+            </ul>
+        </div>
+
+        <!-- COLUMN 4: CONTACT -->
+        <div class="footer-contact">
+            <h4>Contact Us</h4>
+            <ul>
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Krishi Mart HQ, Maharashtra, India</span>
+                </li>
+                <li>
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+91 70282 90058</span>
+                </li>
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <span>support@krishimart.com</span>
+                </li>
+                <li>
+                    <i class="fas fa-clock"></i>
+                    <span>Mon - Sat: 8:00 AM - 8:00 PM</span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p>&copy; {% now "Y" %} Krishi Mart. All rights reserved.</p>
+            <p class="footer-credit">Made with <i class="fas fa-heart"></i> for Indian Farmers</p>
+        </div>
+    </div>
+</footer>
+

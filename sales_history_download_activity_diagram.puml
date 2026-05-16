@@ -1,0 +1,84 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Sales History & Download - Farmer Analytics
+
+start
+
+:Farmer navigates to Sales History;
+
+:Check authentication;
+if () then (authenticated)
+  :Verify farmer role;
+
+  if () then (farmer)
+    :Load farmer sales data;
+
+    :Calculate date range;
+    :Fetch last 10 days sales;
+
+    if () then (sales exist)
+      :Generate daily sales chart;
+      :Prepare chart labels and data;
+    else (no sales)
+      :Show empty chart;
+    endif
+
+    :Fetch monthly sales;
+    if () then (monthly data)
+      :Generate monthly chart;
+    else (empty)
+      :Show no monthly data;
+    endif
+
+    :Fetch top selling products;
+    if () then (products found)
+      :Generate top products chart;
+    else (empty)
+      :Show no product data;
+    endif
+
+    :Fetch order history;
+    if () then (orders exist)
+      :Generate order chart;
+    else (empty)
+      :Show no orders;
+    endif
+
+    :Calculate total sales;
+    :Calculate total orders;
+    :Calculate average sale;
+
+    :Display analytics dashboard;
+
+    if () then (download report)
+      :Generate CSV file;
+      :Set download headers;
+      :Write sales data;
+      :Return CSV response;
+    else (no download)
+      :Keep dashboard view;
+    endif
+
+    if () then (delete old)
+      :Calculate 10 day limit;
+      :Delete old sales records;
+      :Show deletion success;
+      :Refresh dashboard;
+    else (keep)
+      :Maintain all records;
+    endif
+
+  else (not farmer)
+    :Show access denied;
+  endif
+
+else (guest)
+  :Request user login;
+endif
+
+stop
+
+@enduml

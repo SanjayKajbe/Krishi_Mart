@@ -1,0 +1,264 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "Core Django Base Classes" {
+  abstract class AbstractUser {
+    username : str
+    first_name : str
+    last_name : str
+    email : str
+    password : str
+    is_staff : bool
+    is_active : bool
+    date_joined : datetime
+    last_login : datetime
+  }
+
+  abstract class UserCreationForm
+  abstract class ModelForm
+  abstract class UserAdmin
+  abstract class ModelAdmin
+  abstract class TabularInline
+  abstract class AppConfig
+}
+
+package "users.models" {
+  class CustomUser {
+    + role : CharField
+    + otp : CharField
+    + is_verified : BooleanField
+    + otp_created_at : DateTimeField
+    + phone : CharField
+    + address : TextField
+    + profile_picture : ImageField
+  }
+
+  class FarmerProfile {
+    + farm_name : CharField
+    + address : CharField
+    + total_area : CharField
+    + crop_cycle : CharField
+    + agriculture_method : CharField
+    + bio : TextField
+    + farm_photo : ImageField
+    + profile_image : ImageField
+    + is_public : BooleanField
+    + created_at : DateTimeField
+    + updated_at : DateTimeField
+  }
+
+  class UserContact {
+    + fullname : CharField
+    + email : EmailField
+    + subject : CharField
+    + message : TextField
+    + message_type : CharField
+    + is_replied : BooleanField
+    + created_at : DateTimeField
+  }
+
+  class FarmerRequest {
+    + full_name : CharField
+    + farm_name : CharField
+    + phone : CharField
+    + farm_location : CharField
+    + status : CharField
+    + created_at : DateTimeField
+  }
+
+  class Product {
+    + product_name : CharField
+    + price : DecimalField
+    + available_quantity : IntegerField
+    + units : CharField
+    + image : ImageField
+    + is_approved : BooleanField
+    + admin_quantity : IntegerField
+    + admin_message : TextField
+    + created_at : DateTimeField
+  }
+
+  class Order {
+    + quantity : IntegerField
+    + buyer_name : CharField
+    + total_price : DecimalField
+    + order_date : DateTimeField
+  }
+
+  class Sale {
+    + quantity : IntegerField
+    + total_amount : DecimalField
+    + sale_date : DateField
+  }
+
+  class Category {
+    + name : CharField
+  }
+
+  class ShopProduct {
+    + name : CharField
+    + price : DecimalField
+    + discount_price : DecimalField
+    + unit : CharField
+    + image : ImageField
+    + description : TextField
+    + producer_name : CharField
+    + origin : CharField
+    + farming_method : CharField
+    + added_by_admin : BooleanField
+    + is_published : BooleanField
+    + created_at : DateTimeField
+    --
+    + discount_percentage() : int
+  }
+
+  class Cart {
+    + quantity : PositiveIntegerField
+    + added_at : DateTimeField
+    --
+    + total_price() : Decimal
+  }
+
+  class ShopOrder {
+    + name : CharField
+    + email : EmailField
+    + phone : CharField
+    + address : TextField
+    + pincode : CharField
+    + landmark : CharField
+    + latitude : FloatField
+    + longitude : FloatField
+    + payment_method : CharField
+    + subtotal : DecimalField
+    + delivery_charge : DecimalField
+    + discount_amount : DecimalField
+    + discount_percent : IntegerField
+    + total_amount : DecimalField
+    + status : CharField
+    + created_at : DateTimeField
+  }
+
+  class ShopOrderItem {
+    + quantity : IntegerField
+    + price : DecimalField
+    --
+    + total_price() : Decimal
+  }
+
+  class Inventory {
+    + quantity : DecimalField
+    + available_quantity : DecimalField
+    + units : CharField
+    + added_at : DateTimeField
+  }
+}
+
+package "users.forms" {
+  class CustomUserRegisterForm {
+    + email : EmailField
+    + first_name : CharField
+    + last_name : CharField
+  }
+
+  class ShopProductForm
+
+  class CustomerProfileForm {
+    + address : Textarea
+  }
+
+  class FarmerProfileForm {
+    + bio : Textarea
+    + address : Textarea
+  }
+}
+
+package "users.admin" {
+  class CustomUserAdmin {
+    + list_display : tuple
+    + list_filter : tuple
+    + fieldsets : tuple
+    + add_fieldsets : tuple
+  }
+
+  class ShopOrderItemInline {
+    + model : ShopOrderItem
+    + extra : int
+    + readonly_fields : tuple
+  }
+
+  class ShopOrderAdmin {
+    + list_display : tuple
+    + readonly_fields : tuple
+    + inlines : list
+    --
+    + has_delete_permission(request, obj) : bool
+    + has_add_permission(request) : bool
+  }
+
+  class FarmerProfileAdmin {
+    + list_display : tuple
+    + list_filter : tuple
+    + search_fields : tuple
+  }
+}
+
+package "apps" {
+  class UsersConfig {
+    + default_auto_field : str
+    + name : str
+  }
+
+  class AccountsConfig {
+    + name : str
+  }
+}
+
+' Inheritance
+AbstractUser <|-- CustomUser
+UserCreationForm <|-- CustomUserRegisterForm
+ModelForm <|-- ShopProductForm
+ModelForm <|-- CustomerProfileForm
+ModelForm <|-- FarmerProfileForm
+UserAdmin <|-- CustomUserAdmin
+ModelAdmin <|-- ShopOrderAdmin
+ModelAdmin <|-- FarmerProfileAdmin
+TabularInline <|-- ShopOrderItemInline
+AppConfig <|-- UsersConfig
+AppConfig <|-- AccountsConfig
+
+' Model Relationships
+CustomUser "1" -- "0..1" FarmerProfile : has
+CustomUser "1" -- "0..1" FarmerRequest : submits
+CustomUser "1" -- "0..*" Product : owns
+CustomUser "1" -- "0..*" Sale : records
+CustomUser "1" -- "0..*" Cart : has
+CustomUser "1" -- "0..*" ShopOrder : places
+CustomUser "1" -- "0..*" Inventory : manages
+
+Product "1" -- "0..*" Order : ordered in
+Product "1" -- "0..*" Sale : sold as
+
+Category "1" -- "0..*" ShopProduct : groups
+
+ShopProduct "1" -- "0..*" Cart : added to
+ShopProduct "1" -- "0..*" ShopOrderItem : appears in
+ShopProduct "0..1" -- "0..1" Inventory : inventory_data
+ShopProduct "0..1" -- "0..1" Inventory : source_inventory
+
+ShopOrder "1" -- "1..*" ShopOrderItem : contains
+
+' Admin / Form dependencies
+CustomUserRegisterForm ..> CustomUser : creates
+CustomUserAdmin ..> CustomUser : manages
+ShopOrderItemInline ..> ShopOrderItem : edits
+ShopOrderAdmin ..> ShopOrder : manages
+ShopOrderAdmin ..> ShopOrderItemInline : uses
+FarmerProfileAdmin ..> FarmerProfile : manages
+ShopProductForm ..> ShopProduct : edits
+CustomerProfileForm ..> CustomUser : edits
+FarmerProfileForm ..> FarmerProfile : edits
+
+@enduml
+

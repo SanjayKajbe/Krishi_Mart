@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Products</title>
+    <link rel="stylesheet" href="{% static 'css/manage_products.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+
+    <!-- LEFT -->
+    <div class="left">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back</a>
+    </div>
+
+    <!-- CENTER (SEARCH) -->
+    <div class="center">
+        <form method="GET" class="search-form">
+
+            <input type="text" 
+                   name="search" 
+                   placeholder="Search product..." 
+                   value="{{ search_query|default:'' }}" 
+                   class="search-box"
+                   list="productSuggestions">
+
+            <datalist id="productSuggestions">
+                {% for p in products %}
+                    <option value="{{ p.name }}">
+                {% endfor %}
+            </datalist>
+
+            <button type="submit">Search</button>
+
+        </form>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <form method="GET">
+            <select name="category" onchange="this.form.submit()">
+                <option value="all">
+                    All Products ({{ total_products }})
+                </option>
+
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}"
+                        {% if active_category == cat.id|stringformat:"s" %}selected{% endif %}>
+                        {{ cat.name }} ({{ cat.product_count }})
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+</div>
+    <!-- TITLE -->
+    <h2>Manage Products</h2>
+
+    <!-- TABLE -->
+    <table>
+
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Final Price</th>
+                <th>Discount Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% if products %}
+            {% for product in products %}
+            <tr id="row-{{ product.id }}">
+
+                <!-- IMAGE -->
+                <td>
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="thumb">
+                    {% else %}
+                        <img src="{% static 'images/no-image.png' %}" class="thumb">
+                    {% endif %}
+                </td>
+
+                <!-- NAME -->
+                <td>{{ product.name }}</td>
+
+                <!-- PRICE -->
+                <td>
+                    <input type="number" 
+                        value="{{ product.price }}" 
+                        class="price-input" 
+                        data-id="{{ product.id }}" 
+                        disabled>
+                </td>
+
+                <!-- DISCOUNT -->
+                <td>
+                    <input type="number" 
+                        value="{{ product.discount_price }}" 
+                        class="discount-input" 
+                        data-id="{{ product.id }}" 
+                        placeholder="No Discount"
+                        disabled>
+                </td>
+
+                <!-- STATUS -->
+                <td>
+                    <span class="status available">Available</span>
+                </td>
+
+                <!-- ACTIONS -->
+                <td>
+
+                    <!-- UPDATE BUTTON -->
+                    <button type="button" class="update-btn" id="update-{{ product.id }}" 
+                            onclick="updateProduct({{ product.id }})"
+                            style="display:none;">
+                        Update
+                    </button>
+
+                    <!-- EDIT BUTTON -->
+                    <button type="button" class="edit-btn" onclick="enableEdit({{ product.id }})">
+                        Edit
+                    </button>
+
+                    <!-- DELETE BUTTON -->
+                    <a href="{% url 'delete_shop_product' product.id %}" 
+                    class="delete-btn"
+                    onclick="return confirm('Are you sure you want to delete this product?')">
+                    Delete
+                    </a>
+
+                </td>
+
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6" class="no-data">
+                    ❌ No products found on platform
+                </td>
+            </tr>
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+let currentEditingId = null;
+
+function enableEdit(id) {
+
+    // If another row is already being edited → reset it
+    if (currentEditingId !== null && currentEditingId !== id) {
+
+        // Disable previous inputs
+        document.querySelector(`.price-input[data-id='${currentEditingId}']`).disabled = true;
+        document.querySelector(`.discount-input[data-id='${currentEditingId}']`).disabled = true;
+
+        // Hide previous update button
+        document.getElementById(`update-${currentEditingId}`).style.display = "none";
+
+        // Remove highlight
+        document.getElementById(`row-${currentEditingId}`).classList.remove("editing-row");
+    }
+
+    // Enable current row
+    let priceInput = document.querySelector(`.price-input[data-id='${id}']`);
+    let discountInput = document.querySelector(`.discount-input[data-id='${id}']`);
+    let row = document.getElementById(`row-${id}`);
+
+    priceInput.disabled = false;
+    discountInput.disabled = false;
+
+    document.getElementById(`update-${id}`).style.display = "inline-block";
+
+    row.classList.add("editing-row");
+
+    // Set current editing row
+    currentEditingId = id;
+}
+function updateProduct(id) {
+    let price = document.querySelector(`.price-input[data-id='${id}']`).value;
+    let discount = document.querySelector(`.discount-input[data-id='${id}']`).value;
+
+    fetch(`/shop/update-product/${id}/`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCSRFToken()
+        },
+        body: JSON.stringify({
+            price: price,
+            discount_price: discount
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Updated Successfully ✅");
+
+            document.querySelector(`.price-input[data-id='${id}']`).disabled = true;
+            document.querySelector(`.discount-input[data-id='${id}']`).disabled = true;
+
+            document.getElementById(`update-${id}`).style.display = "none";
+
+            let row = document.getElementById(`row-${id}`);
+            row.classList.remove("editing-row");
+            currentEditingId = null;
+        }
+    });
+}
+
+function getCSRFToken() {
+    let cookieValue = null;
+    let name = "csrftoken";
+
+    if (document.cookie && document.cookie !== "") {
+        let cookies = document.cookie.split(";");
+        for (let i = 0; i < cookies.length; i++) {
+            let cookie = cookies[i].trim();
+            if (cookie.startsWith(name + "=")) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+    }
+    return cookieValue;
+}
+
+</script>
+
+</body>
+</html>

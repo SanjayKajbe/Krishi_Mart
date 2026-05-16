@@ -1,0 +1,357 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+{% include 'users/user_navbar.html' %}
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <a href="{% url 'user_home' %}">Home</a> › 
+    <a href="/products/">Products</a> › 
+    <span>{{ product.name }}</span>
+</div>
+
+<!-- MAIN SECTION -->
+<div class="detail-container">
+
+    <!-- IMAGE -->
+    <div class="detail-img">
+        {% if product.image %}
+            <img src="{{ product.image.url }}">
+        {% else %}
+            <img src="{% static 'images/no-image.png' %}">
+        {% endif %}
+    </div>
+
+    <!-- INFO -->
+    <div class="detail-info detail-page">
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="price-box">
+            {% if product.discount_price %}
+                <span class="old-price">₹{{ product.price }}</span>
+                <span class="new-price">₹{{ product.discount_price }}</span>
+            {% else %}
+                <span class="new-price">₹{{ product.price }}</span>
+            {% endif %}
+            <span class="unit">/ {{ product.unit }}</span>
+        </div>
+
+        <!-- STOCK -->
+        <p>
+                {% if product.stock == 0 %}
+                    <span style="color:red;"><b>Out of Stock</b></span>
+
+                {% elif product.stock <= 10 %}
+                    <span style="color:orange;">
+                        <b>Only {{ product.stock }} {{ product.unit }} left</b>
+                    </span>
+
+                {% endif %}
+        </p>
+
+        <!-- QTY -->
+        <div class="qty-box">
+            <button onclick="decreaseMainQty()">−</button>
+            <input type="number" id="qty" value="1" min="1" max="{{ product.stock }}">
+            <button onclick="increaseMainQty()">+</button>
+        </div>
+
+        <!-- ADD TO CART -->
+        <form action="{% url 'add_to_cart' product.id %}" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" id="cartQty">
+
+            {% if product.stock > 0 %}
+            <button type="button" class="cart-btn"
+            onclick="setQty(); addToCartAjax(this, '{{product.name}}',
+            '{% if product.image %}{{ product.image.url }}{% else %}{% static "images/no-image.png" %}{% endif %}',
+            '{{product.unit}}')">
+            Add To Cart
+            </button>
+            {% else %}
+            <button class="cart-btn" disabled style="background-color: gray;">
+                Out of Stock
+            </button>
+            {% endif %}
+        </form>
+
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="product-description">
+        <h3>Product Details</h3>
+
+        {% if product.description or product.producer_name or product.origin or product.farming_method %}
+
+            <p><strong>Product Name:</strong> {{ product.name }}</p>
+
+            {% if product.producer_name %}
+                <p><strong>Producer Name:</strong> {{ product.producer_name }}</p>
+            {% endif %}
+
+            {% if product.origin %}
+                <p><strong>Origin:</strong> {{ product.origin }}</p>
+            {% endif %}
+
+            {% if product.farming_method %}
+                <p><strong>Farming Method:</strong> {{ product.farming_method }}</p>
+            {% endif %}
+
+            {% if product.description %}
+                <p><strong>Details:</strong><br>
+                {{ product.description|linebreaks }}</p>
+            {% endif %}
+
+        {% else %}
+            <p style="color: gray;">No product details available.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- SIMILAR PRODUCTS -->
+<h2 class="section-title">Similar Products</h2>
+
+<div class="product-grid">
+{% for product in related_products %}
+<div class="product-card similar-item">
+
+    {% if product.discount_price %}
+    <div class="discount-badge">
+        {{ product.discount_percentage }}% OFF
+    </div>
+    {% endif %}
+
+    <a href="{% url 'product_detail' product.id %}">
+        {% if product.image %}
+            <img src="{{ product.image.url }}">
+        {% else %}
+            <img src="{% static 'images/no-image.png' %}">
+        {% endif %}
+        <h4>{{ product.name }}</h4>
+    </a>
+
+    <div class="price-section">
+        {% if product.discount_price %}
+            <span class="old-price">₹{{ product.price }}</span>
+            <span class="new-price">₹{{ product.discount_price }}/{{ product.unit }}</span>
+        {% else %}
+            <span class="new-price">₹{{ product.price }}/{{ product.unit }}</span>
+        {% endif %}
+    </div>
+
+    <div class="cart-row">
+        <form action="{% url 'add_to_cart' product.id %}" method="POST">
+            {% csrf_token %}
+
+            <div class="cart-controls">
+
+                <div class="qty-box">
+                    <button type="button" onclick="decreaseQty(this)">−</button>
+                    <input type="number" name="quantity" value="1" min="1">
+                    <button type="button" onclick="increaseQty(this)">+</button>
+                </div>
+
+                {% if product.stock > 0 %}
+                <button type="button" class="cart-btn"
+                onclick="addToCartAjax(this, '{{product.name}}',
+                '{% if product.image %}{{ product.image.url }}{% else %}{% static "images/no-image.png" %}{% endif %}',
+                '{{product.unit}}')">
+                Add To Cart
+                </button>
+                {% else %}
+                <button class="cart-btn" disabled style="background-color: gray;">
+                    Out of Stock
+                </button>
+                {% endif %}
+
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endfor %}
+</div>
+
+<!-- MORE PRODUCTS -->
+<h2 class="section-title">More Products</h2>
+
+<div class="product-grid">
+{% for product in all_products %}
+<div class="product-card more-item">
+
+    {% if product.discount_price %}
+    <div class="discount-badge">
+        {{ product.discount_percentage }}% OFF
+    </div>
+    {% endif %}
+
+    <a href="{% url 'product_detail' product.id %}">
+        {% if product.image %}
+            <img src="{{ product.image.url }}">
+        {% else %}
+            <img src="{% static 'images/no-image.png' %}">
+        {% endif %}
+        <h4>{{ product.name }}</h4>
+    </a>
+
+    <div class="price-section">
+        {% if product.discount_price %}
+            <span class="old-price">₹{{ product.price }}</span>
+            <span class="new-price">₹{{ product.discount_price }}/{{ product.unit }}</span>
+        {% else %}
+            <span class="new-price">₹{{ product.price }}/{{ product.unit }}</span>
+        {% endif %}
+    </div>
+
+    <div class="cart-row">
+        <form action="{% url 'add_to_cart' product.id %}" method="POST">
+            {% csrf_token %}
+
+            <div class="cart-controls">
+
+                <div class="qty-box">
+                    <button type="button" onclick="decreaseQty(this)">−</button>
+                    <input type="number" name="quantity" value="1" min="1">
+                    <button type="button" onclick="increaseQty(this)">+</button>
+                </div>
+
+                {% if product.stock > 0 %}
+                <button type="button" class="cart-btn"
+                onclick="addToCartAjax(this, '{{product.name}}',
+                '{% if product.image %}{{ product.image.url }}{% else %}{% static "images/no-image.png" %}{% endif %}',
+                '{{product.unit}}')">
+                Add To Cart
+                </button>
+                {% else %}
+                <button class="cart-btn" disabled style="background-color: gray;">
+                    Out of Stock
+                </button>
+                {% endif %}
+
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endfor %}
+</div>
+
+{% include 'footer.html' %}
+
+<!-- CART POPUP -->
+<div id="cartPopup" class="cart-popup">
+    <div class="popup-box">
+        <div class="popup-header">✔ Product added to cart</div>
+
+        <div class="popup-body">
+            <img id="cartPopupImg">
+            <div class="popup-info">
+                <h4 id="popupName"></h4>
+                <p id="popupDesc">Successfully added to your cart</p>
+            </div>
+        </div>
+
+        <a href="/cart/" class="checkout-btn">Go To Cart</a>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+
+function increaseQty(btn){
+    let input = btn.parentElement.querySelector("input");
+    input.value = parseInt(input.value) + 1;
+}
+
+function decreaseQty(btn){
+    let input = btn.parentElement.querySelector("input");
+    if(input.value > 1){
+        input.value--;
+    }
+}
+
+function increaseMainQty(){
+    let q = document.getElementById("qty");
+    q.value++;
+}
+
+function decreaseMainQty(){
+    let q = document.getElementById("qty");
+    if(q.value > 1){
+        q.value--;
+    }
+}
+
+function setQty(){
+    document.getElementById("cartQty").value =
+    document.getElementById("qty").value;
+}
+
+function getCSRFToken(){
+    return document.querySelector('[name=csrfmiddlewaretoken]').value;
+}
+
+function addToCartAjax(button, name, image, unit){
+
+    let form = button.closest("form");
+    let formData = new FormData(form);
+
+    let qtyInput = form.querySelector("input[name='quantity']");
+    let qty = qtyInput ? qtyInput.value : 1;
+
+    fetch(form.action, {
+        method: "POST",
+        body: formData,
+        headers: {
+            "X-CSRFToken": getCSRFToken(),
+            "X-Requested-With": "XMLHttpRequest"
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+            showPopup(name, image, qty, unit);
+        }
+        else if(data.status === "error"){
+            alert(data.message);   // ✅ IMPORTANT FIX
+        }
+        else if(data.status === "login_required"){
+            alert("Please login first");
+        }
+    })
+    .catch(err => console.log(err));
+}
+
+function showPopup(name, image, qty, unit){
+
+    let popup = document.getElementById("cartPopup");
+
+    document.getElementById("cartPopupImg").src = image;
+    document.getElementById("popupName").innerText = name;
+
+    document.getElementById("popupDesc").innerText =
+        qty + " " + unit + " " + name + " successfully added";
+
+    popup.classList.add("show");
+
+    setTimeout(() => {
+        popup.classList.remove("show");
+        location.reload();
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>

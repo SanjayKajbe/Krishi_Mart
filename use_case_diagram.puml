@@ -1,0 +1,234 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Guest / Visitor" as Guest
+actor "Customer" as Customer
+actor "Farmer" as Farmer
+actor "Admin" as Admin
+
+rectangle "Krishi Mart System" {
+    ' --- Guest Use Cases ---
+    package "Authentication" {
+        usecase "Register Account" as UC_Register
+        usecase "Verify OTP" as UC_VerifyOTP
+        usecase "Resend OTP" as UC_ResendOTP
+        usecase "Login" as UC_Login
+        usecase "Forgot Password" as UC_ForgotPassword
+        usecase "Reset Password" as UC_ResetPassword
+        usecase "Check Username Availability" as UC_CheckUsername
+        usecase "Check Email Availability" as UC_CheckEmail
+    }
+
+    ' --- Common Use Cases ---
+    package "Public Content" {
+        usecase "View Home Page" as UC_Home
+        usecase "View About Page" as UC_About
+        usecase "View Terms & Conditions" as UC_Terms
+        usecase "View Privacy Policy" as UC_Privacy
+        usecase "View Kisan Community" as UC_KisanCommunity
+        usecase "Browse Products" as UC_BrowseProducts
+        usecase "View Product Details" as UC_ProductDetail
+        usecase "Search Products" as UC_SearchProducts
+    }
+
+    ' --- Customer Use Cases ---
+    package "Shopping" {
+        usecase "Add to Cart" as UC_AddToCart
+        usecase "Update Cart Quantity" as UC_UpdateCart
+        usecase "Remove from Cart" as UC_RemoveCart
+        usecase "Clear Cart" as UC_ClearCart
+        usecase "View Cart" as UC_ViewCart
+        usecase "Checkout" as UC_Checkout
+        usecase "Apply Delivery Charges" as UC_DeliveryCharge
+        usecase "Apply Discount" as UC_Discount
+        usecase "Place Order" as UC_PlaceOrder
+    }
+
+    package "Order Management (Customer)" {
+        usecase "View My Orders" as UC_MyOrders
+        usecase "View Order Details" as UC_OrderDetail
+        usecase "Cancel Order" as UC_CancelOrder
+        usecase "Reorder" as UC_Reorder
+        usecase "Download Invoice" as UC_Invoice
+    }
+
+    package "Customer Profile" {
+        usecase "Update Profile" as UC_UpdateProfile
+        usecase "View Profile Dashboard" as UC_ProfileDashboard
+        usecase "Submit Contact / Feedback" as UC_Contact
+        usecase "Submit Complaint" as UC_Complaint
+        usecase "Become a Farmer" as UC_BecomeFarmer
+        usecase "Logout" as UC_Logout
+    }
+
+    ' --- Farmer Use Cases ---
+    package "Farmer Dashboard" {
+        usecase "View Farmer Dashboard" as UC_FarmerDashboard
+        usecase "Add Product (for Approval)" as UC_AddProduct
+        usecase "View My Products" as UC_ViewProducts
+        usecase "Edit Product" as UC_EditProduct
+        usecase "Delete Product" as UC_DeleteProduct
+        usecase "View Approved Products" as UC_ApprovedProducts
+    }
+
+    package "Sales & Analytics" {
+        usecase "View Sales History" as UC_SalesHistory
+        usecase "View Sales Charts" as UC_SalesCharts
+        usecase "Download Sales Report (CSV)" as UC_DownloadSales
+        usecase "Delete Old Sales" as UC_DeleteOldSales
+    }
+
+    package "Farmer Profile" {
+        usecase "Fill / Update Farmer Profile" as UC_FarmerProfile
+    }
+
+    ' --- Admin Use Cases ---
+    package "Admin Dashboard" {
+        usecase "Access Admin Dashboard" as UC_AdminDashboard
+        usecase "View Orders" as UC_ViewOrders
+        usecase "Update Order Status" as UC_UpdateOrderStatus
+        usecase "View Revenue & Analytics" as UC_Revenue
+        usecase "View Bestsellers" as UC_Bestsellers
+    }
+
+    package "Farmer Management" {
+        usecase "View Farmer Requests" as UC_FarmerRequests
+        usecase "Approve Farmer" as UC_ApproveFarmer
+        usecase "Reject Farmer" as UC_RejectFarmer
+        usecase "View All Farmers" as UC_AllFarmers
+        usecase "Remove Farmer Role" as UC_RemoveFarmer
+    }
+
+    package "Product Management (Admin)" {
+        usecase "Approve / Reject Product" as UC_ApproveProduct
+        usecase "Add Platform Product" as UC_AddPlatformProduct
+        usecase "Manage Shop Products" as UC_ManageProducts
+        usecase "Edit Shop Product" as UC_EditShopProduct
+        usecase "Delete Shop Product" as UC_DeleteShopProduct
+    }
+
+    package "Inventory Management" {
+        usecase "View Inventory" as UC_ViewInventory
+        usecase "Add from Inventory" as UC_AddFromInventory
+        usecase "Delete Inventory Item" as UC_DeleteInventory
+        usecase "Receive Low Stock Alerts" as UC_LowStock
+    }
+
+    package "Support & Feedback" {
+        usecase "View Feedback / Complaints" as UC_ViewFeedback
+        usecase "Reply to Complaint" as UC_ReplyComplaint
+        usecase "Delete Complaint" as UC_DeleteComplaint
+        usecase "Resolve Complaint" as UC_ResolveComplaint
+    }
+
+    ' --- System Use Cases (for includes) ---
+    usecase "Update Inventory Stock" as UC_UpdateInventory
+    usecase "Restore Inventory Stock" as UC_RestoreInventory
+
+    ' --- Include / Extend Relationships ---
+    UC_Register ..> UC_VerifyOTP : <<include>>
+    UC_ForgotPassword ..> UC_VerifyOTP : <<include>>
+    UC_Checkout ..> UC_DeliveryCharge : <<include>>
+    UC_Checkout ..> UC_Discount : <<include>>
+    UC_Checkout ..> UC_PlaceOrder : <<include>>
+    UC_PlaceOrder ..> UC_UpdateInventory : <<include>>
+    UC_CancelOrder ..> UC_RestoreInventory : <<include>>
+    UC_LowStock ..> UC_ViewInventory : <<extend>>
+}
+
+' --- Actor-UseCase Relationships ---
+' Guest
+Guest --> UC_Register
+Guest --> UC_Login
+Guest --> UC_ForgotPassword
+Guest --> UC_ResetPassword
+Guest --> UC_Home
+Guest --> UC_About
+Guest --> UC_Terms
+Guest --> UC_Privacy
+Guest --> UC_KisanCommunity
+Guest --> UC_BrowseProducts
+Guest --> UC_ProductDetail
+Guest --> UC_CheckUsername
+Guest --> UC_CheckEmail
+
+' Customer
+Customer --> UC_Home
+Customer --> UC_About
+Customer --> UC_Terms
+Customer --> UC_Privacy
+Customer --> UC_KisanCommunity
+Customer --> UC_BrowseProducts
+Customer --> UC_ProductDetail
+Customer --> UC_SearchProducts
+Customer --> UC_AddToCart
+Customer --> UC_UpdateCart
+Customer --> UC_RemoveCart
+Customer --> UC_ClearCart
+Customer --> UC_ViewCart
+Customer --> UC_Checkout
+Customer --> UC_MyOrders
+Customer --> UC_OrderDetail
+Customer --> UC_CancelOrder
+Customer --> UC_Reorder
+Customer --> UC_Invoice
+Customer --> UC_UpdateProfile
+Customer --> UC_ProfileDashboard
+Customer --> UC_Contact
+Customer --> UC_Complaint
+Customer --> UC_BecomeFarmer
+Customer --> UC_Logout
+
+' Farmer (inherits Customer capabilities + Farmer specific)
+Farmer --> UC_FarmerDashboard
+Farmer --> UC_AddProduct
+Farmer --> UC_ViewProducts
+Farmer --> UC_EditProduct
+Farmer --> UC_DeleteProduct
+Farmer --> UC_ApprovedProducts
+Farmer --> UC_SalesHistory
+Farmer --> UC_SalesCharts
+Farmer --> UC_DownloadSales
+Farmer --> UC_DeleteOldSales
+Farmer --> UC_FarmerProfile
+Farmer --> UC_BrowseProducts
+Farmer --> UC_AddToCart
+Farmer --> UC_Checkout
+Farmer --> UC_MyOrders
+Farmer --> UC_UpdateProfile
+Farmer --> UC_Logout
+
+' Admin
+Admin --> UC_AdminDashboard
+Admin --> UC_ViewOrders
+Admin --> UC_UpdateOrderStatus
+Admin --> UC_Revenue
+Admin --> UC_Bestsellers
+Admin --> UC_FarmerRequests
+Admin --> UC_ApproveFarmer
+Admin --> UC_RejectFarmer
+Admin --> UC_AllFarmers
+Admin --> UC_RemoveFarmer
+Admin --> UC_ApproveProduct
+Admin --> UC_AddPlatformProduct
+Admin --> UC_ManageProducts
+Admin --> UC_EditShopProduct
+Admin --> UC_DeleteShopProduct
+Admin --> UC_ViewInventory
+Admin --> UC_AddFromInventory
+Admin --> UC_DeleteInventory
+Admin --> UC_LowStock
+Admin --> UC_ViewFeedback
+Admin --> UC_ReplyComplaint
+Admin --> UC_DeleteComplaint
+Admin --> UC_ResolveComplaint
+Admin --> UC_Logout
+
+' Generalization
+Customer --|> Guest
+Farmer --|> Customer
+
+@enduml
+

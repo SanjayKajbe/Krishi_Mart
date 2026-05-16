@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory</title>
+    <link rel="stylesheet" href="{% static 'css/inventory.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back</a>
+        <h2>Inventory</h2>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+
+        <thead>
+    <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Available Qty</th>
+        <th>Farmer</th>
+        <th>Status/Actions</th>
+    </tr>
+</thead>
+
+<tbody>
+
+{% for item in items %}
+<tr>
+
+    <td>{{ item.product.name }}</td>
+
+    <td>{{ item.quantity }} {{ item.units }}</td>
+
+    <td>{{ item.available_quantity }} {{ item.units }}</td>
+
+    <td>{{ item.farmer }}</td>
+
+    <td>
+        {% if item.available_quantity > 0 %}
+
+            {% if item.product.source_inventory %}
+
+                <!-- ✅ ALREADY ADDED -->
+                <button class="added-btn" disabled>
+                    ✔ Added
+                </button>
+
+            {% else %}
+
+                <!-- ➕ ADD BUTTON -->
+                <a href="{% url 'add_platform_product_from_inventory' item.id %}">
+                    <button class="add-btn">Add to Platform</button>
+                </a>
+
+            {% endif %}
+
+        {% else %}
+
+            <button class="action-btn disabled-btn" disabled>
+                Out of Stock
+            </button>
+
+        {% endif %}
+
+    <!-- DELETE BUTTON -->
+    <a href="{% url 'delete_inventory' item.id %}">
+        <button class="action-btn delete-btn"
+                onclick="return confirm('Delete this product?')">
+            Delete
+        </button>
+    </a>
+
+</td>
+
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No inventory available</td>
+</tr>
+{% endfor %}
+
+</tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

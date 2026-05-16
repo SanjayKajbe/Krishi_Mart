@@ -1,0 +1,680 @@
+/* ================= MODERN ABOUT US PAGE ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8faf8;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ================= HERO SECTION ================= */
+.about-hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 80px;
+    overflow: hidden;
+}
+
+.about-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.about-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.45);
+}
+
+.about-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(27,94,32,0.85) 0%, rgba(46,125,50,0.7) 50%, rgba(76,175,80,0.6) 100%);
+    z-index: 1;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    color: white;
+}
+
+.about-hero-content h2 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #a5d6a7;
+    margin-bottom: 16px;
+}
+
+.about-hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.about-hero-content h1 .highlight {
+    color: #ffeb3b;
+}
+
+.about-hero-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 32px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.12);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(5px);
+}
+
+.hero-badge i {
+    color: #ffeb3b;
+    font-size: 16px;
+}
+
+.btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ffeb3b, #ffc107);
+    color: #1b5e20;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255,235,59,0.3);
+}
+
+.btn-hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255,235,59,0.4);
+}
+
+/* ================= STATS BAR ================= */
+.stats-bar {
+    background: white;
+    padding: 50px 20px;
+    position: relative;
+    z-index: 3;
+    margin-top: -40px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 10px;
+}
+
+.stat-item i {
+    font-size: 28px;
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.stat-num {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    color: #1b5e20;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #777;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+/* ================= SECTION COMMON ================= */
+.section-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1b5e20;
+    margin-bottom: 16px;
+}
+
+.section-desc {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+/* ================= OUR STORY ================= */
+.story-section {
+    padding: 80px 20px;
+    background: #f8faf8;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.story-image {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.story-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.story-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(27,94,32,0.3), transparent);
+}
+
+.story-content p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.story-points {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.story-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.story-point i {
+    width: 36px;
+    height: 36px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.story-point span {
+    font-size: 15px;
+    color: #444;
+    font-weight: 500;
+}
+
+/* ================= WHAT WE DO ================= */
+.what-we-do {
+    padding: 80px 20px;
+    background: white;
+}
+
+.what-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.what-header .section-desc {
+    margin: 0 auto;
+}
+
+.what-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.what-card {
+    background: #f8faf8;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.35s ease;
+    border: 1px solid transparent;
+}
+
+.what-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border-color: #e0f2e9;
+    background: white;
+}
+
+.what-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+}
+
+.what-icon.green {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.what-icon.blue {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.what-icon.orange {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.what-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 12px;
+}
+
+.what-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+}
+
+/* ================= MISSION ================= */
+.mission-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 150%;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+}
+
+.mission-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.mission-section .section-label {
+    color: #a5d6a7;
+}
+
+.mission-section .section-title {
+    color: white;
+}
+
+.mission-section .section-desc {
+    color: rgba(255,255,255,0.85);
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.mission-quote {
+    margin-top: 40px;
+    font-size: 20px;
+    font-style: italic;
+    color: #ffeb3b;
+    font-weight: 600;
+}
+
+.mission-quote i {
+    font-size: 24px;
+    margin: 0 8px;
+}
+
+/* ================= VALUES ================= */
+.values-section {
+    padding: 80px 20px;
+    background: #f8faf8;
+}
+
+.values-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.value-card {
+    background: white;
+    border-radius: 14px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    border-bottom-color: #2e7d32;
+}
+
+.value-card i {
+    font-size: 32px;
+    color: #2e7d32;
+    margin-bottom: 16px;
+}
+
+.value-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 8px;
+}
+
+.value-card p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.6;
+}
+
+/* ================= HOW IT WORKS ================= */
+.how-section {
+    padding: 80px 20px;
+    background: white;
+}
+
+.how-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.how-steps {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.how-step {
+    flex: 1;
+    min-width: 220px;
+    max-width: 260px;
+    text-align: center;
+    position: relative;
+}
+
+.how-step:not(:last-child)::after {
+    content: '\f054';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 35px;
+    right: -18px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.step-num {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 auto 18px;
+    box-shadow: 0 6px 20px rgba(46,125,50,0.3);
+}
+
+.how-step h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 8px;
+}
+
+.how-step p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* ================= CTA SECTION ================= */
+.about-cta {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f8faf8 0%, #e8f5e9 100%);
+    text-align: center;
+}
+
+.about-cta h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1b5e20;
+    margin-bottom: 12px;
+}
+
+.about-cta p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-primary-about {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(46,125,50,0.3);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary-about:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(46,125,50,0.4);
+}
+
+.btn-secondary-about {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: #2e7d32;
+    padding: 14px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #2e7d32;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-about:hover {
+    background: #2e7d32;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .what-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .how-step:not(:last-child)::after {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .about-hero-content p {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .stat-num {
+        font-size: 26px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .how-steps {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .how-step {
+        max-width: 100%;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-primary-about,
+    .btn-secondary-about {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+}
+

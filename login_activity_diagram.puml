@@ -1,0 +1,75 @@
+@startuml
+title Login Form Activity Diagram
+
+start
+:User opens /login/ page;
+:System renders login form;
+note right
+Fields in template:
+- username
+- password
+- CSRF token
+end note
+
+if (User already authenticated?) then (Yes)
+  if (Role = ADMIN?) then (Yes)
+    :Redirect to admin_dashboard;
+  else (No)
+    :Redirect to user_home;
+  endif
+  stop
+else (No)
+  :User enters username and password;
+  :Submit POST /login/;
+  :Create AuthenticationForm(request, data=request.POST);
+
+  if (Form valid?) then (No)
+    :Render login page again;
+    :Display field/non-field errors;
+    stop
+  else (Yes)
+    :Get authenticated user;
+
+    if (Role = ADMIN?) then (Yes)
+      :login(request, user);
+      :Redirect to admin_dashboard;
+      stop
+    else (No)
+      if (is_verified = False?) then (Yes)
+        :Add message "Please verify your email first";
+        :Store user.id in session as user_id;
+        :Redirect to verify_otp;
+
+        :Render OTP verification page;
+        :User enters 6-digit OTP;
+
+        if (OTP expired?) then (Yes)
+          :Show OTP expired error;
+          :User may request resend_otp;
+          :Generate and send new OTP;
+          :Return to OTP page;
+          stop
+        else (No)
+          if (OTP correct?) then (Yes)
+            :Set user.is_verified = True;
+            :Set user.otp = None;
+            :Save user;
+            :Redirect to login page;
+            stop
+          else (No)
+            :Show invalid OTP error;
+            :Stay on OTP page;
+            stop
+          endif
+        endif
+
+      else (No)
+        :login(request, user);
+        :Redirect to user_home;
+        stop
+      endif
+    endif
+  endif
+endif
+
+@enduml

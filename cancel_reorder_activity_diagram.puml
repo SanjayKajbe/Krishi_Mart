@@ -1,0 +1,71 @@
+@startuml
+
+skinparam RoundCorner 38
+skinparam ActivityBackgroundColor transparent
+
+title Cancel Order & Reorder - Customer Order Management
+
+start
+
+:Customer navigates to My Orders;
+
+:Check authentication;
+if () then (authenticated)
+  :Load customer orders;
+
+  if () then (orders exist)
+    :Display orders list;
+
+    :Select order action;
+
+    if () then (cancel)
+      :Retrieve order;
+
+      if () then (delivered)
+        :Show cannot cancel delivered order;
+      else (not delivered)
+        if () then (already cancelled)
+          :Show already cancelled;
+        else (active)
+          :Restore inventory quantities;
+          :Set order status to CANCELLED;
+          :Show cancellation success;
+        endif
+      endif
+
+    else (reorder)
+      :Retrieve order;
+
+      if () then (order found)
+        :Load order items;
+
+        :Iterate through items;
+        :Get or create cart item;
+
+        if () then (exists)
+          :Add to existing quantity;
+        else (new)
+          :Set item quantity;
+        endif
+
+        :Save cart items;
+        :Show reorder success;
+
+      else (not found)
+        :Show order not found error;
+      endif
+    endif
+
+    :Refresh orders or redirect to cart;
+
+  else (empty)
+    :Show no orders message;
+  endif
+
+else (guest)
+  :Request user login;
+endif
+
+stop
+
+@enduml

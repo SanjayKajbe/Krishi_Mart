@@ -1,0 +1,151 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide empty members
+left to right direction
+
+package "1. User" {
+  class CustomUser {
+    + username
+    + email
+    + password
+    + phone
+    + address
+    + role : {CUSTOMER, FARMER, ADMIN}
+    + otp
+    + is_verified
+  }
+}
+
+package "2. Become a Farmer" {
+  class FarmerRequest {
+    + full_name
+    + farm_name
+    + phone
+    + farm_location
+    + status : {PENDING, APPROVED, REJECTED}
+  }
+
+  class FarmerProfile {
+    + farm_name
+    + address
+    + total_area
+    + crop_cycle
+    + agriculture_method
+  }
+}
+
+package "3. Farmer submits to Admin" {
+  class Product {
+    + product_name
+    + price : market price
+    + available_quantity
+    + units
+    + image
+    + is_approved
+  }
+}
+
+package "4. Admin Inventory" {
+  class Inventory {
+    + product_name
+    + quantity
+    + available_quantity
+    + units
+    + farmer_name
+    + status
+  }
+}
+
+package "5. Platform (Customer sees this)" {
+  class Category {
+    + name
+  }
+
+  class ShopProduct {
+    + name
+    + price : shop price
+    + discount_price
+    + unit
+    + image
+    + description
+    + farming_method
+    + is_published
+  }
+}
+
+package "6. Customer Shopping" {
+  class Cart {
+    + quantity
+    + total_price()
+  }
+}
+
+package "7. Customer Order" {
+  class ShopOrder {
+    + name
+    + phone
+    + address
+    + payment_method : COD
+    + total_amount
+    + status : {PLACED, PACKED, SHIPPED, DELIVERED}
+  }
+
+  class ShopOrderItem {
+    + quantity
+    + price
+    + total_price()
+  }
+}
+
+package "8. Farmer Records" {
+  class Sale {
+    + quantity
+    + total_amount
+    + sale_date
+  }
+}
+
+package "9. Communication" {
+  class UserContact {
+    + fullname
+    + email
+    + subject
+    + message
+    + is_replied
+  }
+}
+
+' ========== Relationships ==========
+
+' User to Farmer
+CustomUser "1" -- "0..1" FarmerRequest : submits
+CustomUser "1" -- "0..1" FarmerProfile : owns
+
+' Farmer to Product (submits to admin)
+CustomUser "1" -- "*" Product : submits
+
+' Admin approval creates Inventory & Platform Product
+Product "1" -- "0..1" Inventory : approved into
+Inventory "1" -- "1" ShopProduct : published as
+
+' Platform organized by category
+Category "1" -- "*" ShopProduct : contains
+
+' Customer shopping
+CustomUser "1" -- "*" Cart : adds
+Cart "*" -- "1" ShopProduct : contains
+
+' Customer places order
+CustomUser "1" -- "*" ShopOrder : places
+ShopOrder "1" -- "*" ShopOrderItem : has
+ShopOrderItem "*" -- "1" ShopProduct : for
+
+' Farmer sales history
+CustomUser "1" -- "*" Sale : records
+
+' Contact / Complaint
+CustomUser "1" -- "*" UserContact : sends
+
+@enduml

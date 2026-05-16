@@ -1,0 +1,53 @@
+@startuml
+
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+
+title Admin Login Activity Diagram
+
+start
+
+:User opens /login/ page;
+
+if (User already authenticated?) then (Yes)
+  if (Role = ADMIN?) then (Yes)
+    :Redirect to admin_dashboard;
+    stop
+  else (No)
+    :Redirect to user_home;
+    stop
+  endif
+else (No)
+  :System renders login form;
+  note right
+    Fields:
+    - username
+    - password
+    - CSRF token
+  end note
+
+  :Admin enters username and password;
+  :Submit POST /login/;
+  :Create AuthenticationForm(request, data=request.POST);
+
+  if (Form valid?) then (No)
+    :Render login page again;
+    :Display field / non-field errors;
+    stop
+  else (Yes)
+    :Get authenticated user;
+
+    if (Role = ADMIN?) then (Yes)
+      :login(request, user);
+      :Redirect to admin_dashboard;
+      stop
+    else (No)
+      :Show "Access Denied" error;
+      :Redirect to login page;
+      stop
+    endif
+  endif
+endif
+
+@enduml
+
